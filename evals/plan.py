@@ -7,6 +7,9 @@ CHANGES = [
     "first one is 20 questions a day and it was already used up.",
     "We changed our own checker after it had answered 11 benchmark questions. We threw those 11 answers away and asked them again "
     "with the final version. The questions, the keys, the single AI and the scoring stayed the same.",
+    "On the night of Dec 24 we changed our checker again (version 4), before any score was worked out. We threw away the 12 "
+    "answers saved from version 3 and ask all 40 with version 4. The questions, the keys, the single AI and the scoring stayed "
+    "the same.",
 ]
 
 # The single AI we compare with: from the same family as our first solver, set to its high thinking level, asked once, and
