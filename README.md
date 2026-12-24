@@ -125,7 +125,7 @@ Exact versions are in [scan/SOURCES.md](scan/SOURCES.md). These are good books, 
 | AI integration and responsible use | [How the AI is used, and how it's checked](#how-the-ai-is-used-and-how-its-checked) and [What this is not](#what-this-is-not) |
 | Design, UX and presentation | [The live site](https://overrule-app.vercel.app). The saved examples open without a login or an AI call |
 
-The checked answer keys can be exported as a dataset for Adaption's Adaptive Data. The export works, but it hasn't been run on their service yet. [sponsor/README.md](sponsor/README.md) has the details.
+I ran 28 of the checked answer keys through Adaption's Adaptive Data on December 24, 2026. Their quality score went from 4.0 to 7.7 out of 10, and all 28 right or wrong verdicts stayed the same. The app doesn't use that dataset yet. [sponsor/README.md](sponsor/README.md) has the files and details.
 
 There's no package to install, because this is something you open on a phone. It's free and takes no payments.
 

@@ -1,0 +1,15 @@
+{
+ "dataset_id": "55cee66a-e9a8-4951-be08-e4362c9aee60",
+ "run_id": "dataset-5de7da61-0ff8-4bf6-9938-072911aae575-1798141957021",
+ "rows": 28,
+ "estimated_credits": 1.0,
+ "evaluation": "succeeded",
+ "quality": {
+  "grade_before": "D",
+  "grade_after": "B",
+  "score_before": 4.0,
+  "score_after": 7.7,
+  "percentile_after": 25.6,
+  "improvement_percent": 92.5
+ }
+}
