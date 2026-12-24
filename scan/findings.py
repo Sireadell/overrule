@@ -1,4 +1,4 @@
-"""Writes public/data/findings.json from the mistakes we confirmed by hand.
+"""Writes public/data/findings.json from the mistakes we confirmed against the source.
 
     python -m scan.findings
 
@@ -105,7 +105,7 @@ def main():
     n = counts()
     data = {"scanned": sum(n.values()),
             "scanned_note": "The count is of printed calculations, solutions and table rows that a program could recompute, "
-                            "not of whole exercises. Our own code flagged %s of them and we read each one by hand." % "FLAGGED",
+                            "not of whole exercises. Our own code flagged %s of them, and each one was then checked against the book's source." % "FLAGGED",
             "books": [{"title": BOOKS[b]["title"], "license": BOOKS[b]["licence"], "url": BOOKS[b]["url"], "scanned": n[b]} for b in BOOKS],
             "findings": found}
     flagged = sum(len(json.loads((WORK / ("candidates-%s.json" % b)).read_text(encoding="utf-8"))["candidates"]) for b in BOOKS)

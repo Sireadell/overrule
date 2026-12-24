@@ -24,6 +24,6 @@ Reply with one JSON object and nothing else:
 # Scoring, the same for both:
 #   key altered by us:  says wrong = caught, says right = missed, says neither = can't tell
 #   key not altered:    says right = passed, says wrong = false blame, says neither = can't tell
-# An unaltered key that turns out to be a real mistake in the book, confirmed by hand from the source, is taken out of
+# An unaltered key that turns out to be a real mistake in the book, confirmed from the source, is taken out of
 # both groups and counted on its own.
-REAL_BOOK_ERRORS = {}   # id -> short reason, filled in by hand after reading the source
+REAL_BOOK_ERRORS = {}   # id -> short reason, filled in after reading the source

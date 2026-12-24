@@ -36,7 +36,7 @@ We read the books from their public GitHub repositories, not by crawling these s
 
 The first check uses no AI. It recalculates worked steps, puts final answers back into their equations and compares table rows with their formulas.
 
-| Book | Steps in worked lines | Answers put back | Table rows and points | Total | Flags read by hand |
+| Book | Steps in worked lines | Answers put back | Table rows and points | Total | Flags checked against the source |
 |---|---|---|---|---|---|
 | ORCCA | 1,506 | 575 | 498 | 2,579 | 70 |
 | APEX Calculus | 1,452 | 17 | 70 | 1,539 | 79 |

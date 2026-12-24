@@ -1,6 +1,6 @@
 {
  "scanned": 4467,
- "scanned_note": "The count is of printed calculations, solutions and table rows that a program could recompute, not of whole exercises. Our own code flagged 162 of them and we read each one by hand.",
+ "scanned_note": "The count is of printed calculations, solutions and table rows that a program could recompute, not of whole exercises. Our own code flagged 162 of them, and each one was then checked against the book's source.",
  "books": [
   {
    "title": "ORCCA: Open Resources for Community College Algebra",

@@ -6,7 +6,7 @@
 
 Usage: python -m scan.checks orcca apex discrete
 Writes work/scan/candidates-<book>.json. A candidate is only a lead: each one is
-read against the source by a person before it can be called a mistake.
+read against the source before it can be called a mistake.
 """
 import json
 import re

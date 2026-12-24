@@ -5,7 +5,7 @@
     python -m sponsor.adaptive --live --max-credits 5   also runs, if the estimate is 5 credits or less
 
 --live needs `pip install "adaption>=0.9.0"` and ADAPTION_API_KEY in the environment or .env.
-Rows come from mistakes we confirmed by hand, the benchmark keys and saved book-scan results.
+Rows come from mistakes we confirmed against the source, the benchmark keys and saved book-scan results.
 The benchmark questions are in this file, so a checker trained on it must be tested on other questions.
 """
 import argparse
