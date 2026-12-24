@@ -1,0 +1,5 @@
+Third-party files served with Overrule
+
+KaTeX 0.19.1        MIT License                  vendor/katex/LICENSE
+STIX Two Text       SIL Open Font License 1.1    vendor/fonts/STIX-LICENSE.txt
+Atkinson Hyperlegible Next  SIL Open Font License 1.1    vendor/fonts/ATKINSON-LICENSE.txt

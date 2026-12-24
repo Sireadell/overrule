@@ -1,0 +1,27 @@
+{
+ "date": "2026-01-01",
+ "n": 60,
+ "planted": 30,
+ "caught": 24,
+ "missed": 2,
+ "cant_tell_planted": 4,
+ "clean": 30,
+ "false_blame": 1,
+ "passed": 25,
+ "cant_tell_clean": 4,
+ "baseline": {
+  "name": "TEST ONLY one AI",
+  "n": 60,
+  "planted": 30,
+  "caught": 22,
+  "missed": 8,
+  "cant_tell_planted": 0,
+  "clean": 30,
+  "false_blame": 5,
+  "passed": 25,
+  "cant_tell_clean": 0
+ },
+ "notes": [
+  "TEST ONLY. These numbers are invented."
+ ]
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Overrule: mistakes found in free textbooks</title>
+<meta name="description" content="Wrong answers Overrule found in free online textbooks, each with a proof you can run.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script type="module" src="js/findings.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Overrule, home">Overrule</a>
+  <nav aria-label="Main"><a href="index.html">Check</a><a href="findings.html" aria-current="page">Mistakes found</a><a href="accuracy.html">Accuracy</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+  <section class="errata-head"><div class="wrap"><h1>Errata</h1><p class="lead">That is the word printers use for a list of mistakes in a book. These come from free online textbooks. Our code redid the printed maths and we read what it flagged. Every entry has a proof, so you can check us.</p><div id="counts"></div></div></section>
+  <section class="errata-body"><div class="wrap" id="findings" aria-live="polite"><p class="quiet">Loading the list</p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Overrule can be wrong too. When a grade depends on it, show your teacher the proof and work through it together.</p>
+  <p class="small"><a href="index.html">Check a question</a> <a href="vendor/LICENCES.txt">Fonts and maths display licences</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+ "question": "Solve $x^2 - 5x + 6 = 0$.",
+ "context": "",
+ "book_answer": "",
+ "student_answer": "x = 2, 3",
+ "unreadable": [
+  "The book's answer is cut off at the edge"
+ ]
+}

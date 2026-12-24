@@ -1,0 +1,500 @@
+[
+ {
+  "id": "fourth-grade-546",
+  "title": "The fourth grader who was right",
+  "subject": "Grade 4 maths, re-creation",
+  "question": "A runner goes 3 miles every day for 26 weeks. How many miles is that in total?",
+  "context": "",
+  "book_answer": "78",
+  "student_answer": "546",
+  "source": {
+   "title": "Parenting the Core, a parent's blog, October 2014",
+   "url": "https://parentingthecore.com/2014/10/10/pearsons-apology/",
+   "license": "re-created in our own words. The parent reported that the answer key said 78."
+  },
+  "result": {
+   "verdict": "book_wrong",
+   "headline": "The book's answer is wrong.",
+   "reason": "Two separate solvers got the same answer without seeing the book's. Our calculator worked it out from the question too, and it does not match the book. Your answer matches ours.",
+   "our_answer": "546\\ \\text{miles}",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "qwen/qwen3.8-27b",
+     "answer": "546\\ \\text{miles}",
+     "confident": true,
+     "steps": [
+      "Identify the daily distance: 3 miles.",
+      "Identify the duration in weeks: 26 weeks.",
+      "Convert weeks to days: 26 weeks * 7 days/week = 182 days.",
+      "Calculate total miles: 3 miles/day * 182 days.",
+      "Compute the product: 546 miles."
+     ],
+     "agrees_with": "student"
+    },
+    {
+     "name": "Solver B",
+     "model": "openai/gpt-oss-120b",
+     "answer": "546\\ \\text{miles}",
+     "confident": true,
+     "steps": [
+      "Compute the number of days: $26\\times7$.",
+      "Multiply by the daily distance: $3\\times(26\\times7)$.",
+      "The total distance is $546$ miles."
+     ],
+     "agrees_with": "student"
+    },
+    {
+     "name": "Calculator",
+     "model": "SymPy",
+     "answer": "546",
+     "confident": true,
+     "steps": [
+      "From solver A's setup: 3*26*7 = 546",
+      "From solver B's setup: 3*26*7 = 546"
+     ],
+     "agrees_with": "student"
+    }
+   ],
+   "comparisons": {
+    "book": "different",
+    "student": "equal"
+   },
+   "proof": {
+    "expression": "3*26*7",
+    "result": "546",
+    "python": "from sympy import *\nresult = 3*26*7\nprint(result)\nprint(N(result))"
+   },
+   "first_wrong_step": null,
+   "ms": 1761
+  }
+ },
+ {
+  "id": "orcca-divide",
+  "title": "A lost division sign",
+  "subject": "Order of operations",
+  "question": "Simplify $\\left(20-4^2\\right)\\div(4-6)^3$.",
+  "context": "",
+  "book_answer": "-32",
+  "student_answer": "-1/2",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-order-of-operations.ptx#L583",
+   "license": "CC BY 4.0. The mistake is in the worked solution. The book's answer box has the right value. The student answer is an example we wrote."
+  },
+  "result": {
+   "verdict": "book_wrong",
+   "headline": "The book's answer is wrong.",
+   "reason": "Two separate solvers got the same answer without seeing the book's. Our calculator worked it out from the question too, and it does not match the book. Your answer matches ours.",
+   "our_answer": "-\\frac{1}{2}",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "qwen/qwen3.8-27b",
+     "answer": "-\\frac{1}{2}",
+     "confident": true,
+     "steps": [
+      "Evaluate the exponent in the first parenthesis: $4^2 = 16$.",
+      "Subtract the result from 20: $20 - 16 = 4$.",
+      "Evaluate the expression inside the second parenthesis: $4 - 6 = -2$.",
+      "Raise the result to the power of 3: $(-2)^3 = -8$.",
+      "Divide the first result by the second result: $4 \\div (-8)$.",
+      "Simplify the fraction: $-\\frac{4}{8} = -\\frac{1}{2}$."
+     ],
+     "agrees_with": "student"
+    },
+    {
+     "name": "Solver B",
+     "model": "openai/gpt-oss-120b",
+     "answer": "-\\frac{1}{2}",
+     "confident": true,
+     "steps": [
+      "Compute $4^2 = 16$.",
+      "Find the numerator: $20-16 = 4$.",
+      "Compute the denominator: $4-6 = -2$, then $(-2)^3 = -8$.",
+      "Divide: $\\frac{4}{-8} = -\\frac{1}{2}$."
+     ],
+     "agrees_with": "student"
+    },
+    {
+     "name": "Calculator",
+     "model": "SymPy",
+     "answer": "-1/2 (about -0.5)",
+     "confident": true,
+     "steps": [
+      "From solver A's setup: (20 - 4**2)/(4 - 6)**3 = -1/2 (about -0.5)",
+      "From solver B's setup: (20 - 4**2)/(4 - 6)**3 = -1/2 (about -0.5)"
+     ],
+     "agrees_with": "student"
+    }
+   ],
+   "comparisons": {
+    "book": "different",
+    "student": "equal"
+   },
+   "proof": {
+    "expression": "(20 - 4**2)/(4 - 6)**3",
+    "result": "-1/2 (about -0.5)",
+    "python": "from sympy import *\nresult = (20 - Integer(4)**2)/(4 - 6)**3\nprint(result)\nprint(N(result))"
+   },
+   "first_wrong_step": null,
+   "ms": 18
+  }
+ },
+ {
+  "id": "orcca-percent",
+  "title": "30% of 24 dollars",
+  "subject": "Percentages",
+  "question": "What is 30% of 24.00 dollars? Answer in dollars.",
+  "context": "",
+  "book_answer": "8",
+  "student_answer": "7.20",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-percentages.ptx#L169",
+   "license": "CC BY 4.0. The mistake is in the worked solution. The book's answer box has the right value. The student answer is an example we wrote."
+  },
+  "result": {
+   "verdict": "book_wrong",
+   "headline": "The book's answer is wrong.",
+   "reason": "Two separate solvers got the same answer without seeing the book's. Our calculator worked it out from the question too, and it does not match the book. Your answer matches ours.",
+   "our_answer": "7.2\\ \\text{dollars}",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "qwen/qwen3.8-27b",
+     "answer": "7.2\\ \\text{dollars}",
+     "confident": true,
+     "steps": [
+      "Identify the percentage to calculate: 30%.",
+      "Identify the base amount: 24.00 dollars.",
+      "Convert the percentage to a decimal: 30/100 = 0.3.",
+      "Multiply the decimal by the base amount: 0.3 * 24.00.",
+      "Calculate the product: 7.2.",
+      "Format the result in dollars."
+     ],
+     "agrees_with": "student"
+    },
+    {
+     "name": "Solver B",
+     "model": "openai/gpt-oss-120b",
+     "answer": "7.20\\ \\text{dollars}",
+     "confident": true,
+     "steps": [
+      "Convert $30\\%$ to a decimal: $30/100 = 0.30$.",
+      "Multiply the decimal by $24.00$: $0.30 \\times 24.00$.",
+      "The product is $7.20$, so $30\\%$ of $24.00$ dollars is $7.20$ dollars."
+     ],
+     "agrees_with": "student"
+    },
+    {
+     "name": "Calculator",
+     "model": "SymPy",
+     "answer": "36/5 (about 7.2)",
+     "confident": true,
+     "steps": [
+      "From solver A's setup: 24.00*30/100 = 36/5 (about 7.2)",
+      "From solver B's setup: 30/100*24.00 = 36/5 (about 7.2)"
+     ],
+     "agrees_with": "student"
+    }
+   ],
+   "comparisons": {
+    "book": "different",
+    "student": "equal"
+   },
+   "proof": {
+    "expression": "24.00*30/100",
+    "result": "36/5 (about 7.2)",
+    "python": "from sympy import *\nresult = Rational('24.00')*Integer(30)/100\nprint(result)\nprint(N(result))"
+   },
+   "first_wrong_step": null,
+   "ms": 21
+  }
+ },
+ {
+  "id": "orcca-solve",
+  "title": "Which side does x go to?",
+  "subject": "Linear equations",
+  "question": "Solve for $x$ in $5-2x=5x-9$.",
+  "context": "",
+  "book_answer": "2",
+  "student_answer": "-2",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-solving-multistep-linear-equations.ptx#L417",
+   "license": "CC BY 4.0. The student answer is an example we wrote."
+  },
+  "result": {
+   "verdict": "student_wrong",
+   "headline": "The book is right. Your answer is wrong.",
+   "reason": "Two separate solvers got the book's answer without seeing it. Your answer is different.",
+   "our_answer": "x = 2",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "qwen/qwen3.8-27b",
+     "answer": "x = 2",
+     "confident": true,
+     "steps": [
+      "Start with the equation $5 - 2x = 5x - 9$.",
+      "Add $2x$ to both sides to get $5 = 7x - 9$.",
+      "Add $9$ to both sides to get $14 = 7x$.",
+      "Divide both sides by $7$ to isolate $x$.",
+      "Calculate $x = 14 / 7$."
+     ],
+     "agrees_with": "book"
+    },
+    {
+     "name": "Solver B",
+     "model": "openai/gpt-oss-120b",
+     "answer": "x = 2",
+     "confident": true,
+     "steps": [
+      "Write the equation $5-2x=5x-9$.",
+      "Add $2x$ to both sides to get $5=7x-9$.",
+      "Add $9$ to both sides to obtain $14=7x$.",
+      "Divide both sides by $7$ to find $x=2$."
+     ],
+     "agrees_with": "book"
+    },
+    {
+     "name": "Calculator",
+     "model": "SymPy",
+     "answer": "2",
+     "confident": true,
+     "steps": [
+      "From solver A's setup: solve(Eq(5 - 2*x, 5*x - 9), x) = 2",
+      "From solver B's setup: solve(Eq(5 - 2*x, 5*x - 9), x) = 2"
+     ],
+     "agrees_with": "book"
+    }
+   ],
+   "comparisons": {
+    "book": "equal",
+    "student": "different"
+   },
+   "proof": {
+    "expression": "solve(Eq(5 - 2*x, 5*x - 9), x)",
+    "result": "2",
+    "python": "from sympy import *\nx = symbols('x', real=True)\nresult = solve(Eq(5 - 2*x, 5*x - 9), x)\nprint(result)"
+   },
+   "first_wrong_step": null,
+   "ms": 153
+  }
+ },
+ {
+  "id": "orcca-slope",
+  "title": "Both right",
+  "subject": "Slope of a line",
+  "question": "A line passes through the points $(-18,14)$ and $(18,-16)$. Find this line's slope.",
+  "context": "",
+  "book_answer": "-5/6",
+  "student_answer": "-30/36",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-slope.ptx#L1281",
+   "license": "CC BY 4.0. The student answer is an example we wrote."
+  },
+  "result": {
+   "verdict": "all_agree",
+   "headline": "The answers match. Nobody is wrong.",
+   "reason": "Two separate solvers got the same answer as you and the book, without seeing either one.",
+   "our_answer": "-\\frac{5}{6}",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "qwen/qwen3.8-27b",
+     "answer": "-\\frac{5}{6}",
+     "confident": true,
+     "steps": [
+      "Identify the coordinates of the two points: $(x_1, y_1) = (-18, 14)$ and $(x_2, y_2) = (18, -16)$.",
+      "Recall the slope formula: $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
+      "Substitute the y-coordinates into the numerator: $-16 - 14$.",
+      "Substitute the x-coordinates into the denominator: $18 - (-18)$.",
+      "Calculate the numerator: $-16 - 14 = -30$.",
+      "Calculate the denominator: $18 + 18 = 36$.",
+      "Divide the numerator by the denominator: $\\frac{-30}{36}$.",
+      "Simplify the fraction by dividing both terms by their greatest common divisor, 6: $\\frac{-5}{6}$."
+     ],
+     "agrees_with": "both"
+    },
+    {
+     "name": "Solver B",
+     "model": "openai/gpt-oss-120b",
+     "answer": "m = -\\frac{5}{6}",
+     "confident": true,
+     "steps": [
+      "Use the slope formula $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
+      "Substitute the given points: $m = \\frac{-16 - 14}{18 - (-18)}$.",
+      "Calculate the numerator: $-16 - 14 = -30$.",
+      "Calculate the denominator: $18 - (-18) = 36$.",
+      "Simplify the fraction: $m = \\frac{-30}{36} = -\\frac{5}{6}$."
+     ],
+     "agrees_with": "both"
+    },
+    {
+     "name": "Calculator",
+     "model": "SymPy",
+     "answer": "-5/6 (about -0.833333)",
+     "confident": true,
+     "steps": [
+      "From solver A's setup: (-16 - 14)/(18 - (-18)) = -5/6 (about -0.833333)",
+      "From solver B's setup: (-16 - 14)/(18 - (-18)) = -5/6 (about -0.833333)"
+     ],
+     "agrees_with": "both"
+    }
+   ],
+   "comparisons": {
+    "book": "equal",
+    "student": "equal"
+   },
+   "proof": {
+    "expression": "(-16 - 14)/(18 - (-18))",
+    "result": "-5/6 (about -0.833333)",
+    "python": "from sympy import *\nresult = (-16 - 14)/(18 - (-18))\nprint(result)\nprint(N(result))"
+   },
+   "first_wrong_step": null,
+   "ms": 16
+  }
+ },
+ {
+  "id": "apex-plate",
+  "title": "The book and the student both slip",
+  "subject": "Fluid force",
+  "question": "A 2 ft by 2 ft square plate hangs upright in water weighing 62.4 pounds per cubic foot. The force on one side is 1000 pounds. How deep is the center of the plate, in feet?",
+  "context": "",
+  "book_answer": "4.1",
+  "student_answer": "8.013",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_fluid_force.ptx#L1641",
+   "license": "CC BY-NC 4.0. The question is in our own words. The student answer is an example we wrote."
+  },
+  "result": {
+   "verdict": "both_wrong",
+   "headline": "Both answers are wrong.",
+   "reason": "Two separate solvers got the same answer without seeing either one. Our calculator worked it out from the question too, and neither answer matches it.",
+   "our_answer": "4.00641\\ \\text{ft}",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "qwen/qwen3.8-27b",
+     "answer": "4.00641\\ \\text{ft}",
+     "confident": true,
+     "steps": [
+      "Identify the weight density of water as $\\gamma = 62.4$ lb/ft$^3$.",
+      "Identify the area of the square plate as $A = 2 \\text{ ft} \\times 2 \\text{ ft} = 4 \\text{ ft}^2$.",
+      "Identify the total hydrostatic force on the plate as $F = 1000$ lb.",
+      "Recall the formula for hydrostatic force on a vertical plate: $F = \\gamma \\cdot h_{center} \\cdot A$, where $h_{center}$ is the depth of the centroid.",
+      "Substitute the known values into the equation: $1000 = 62.4 \\cdot h_{center} \\cdot 4$.",
+      "Simplify the equation to $1000 = 249.6 \\cdot h_{center}$.",
+      "Solve for $h_{center}$ by dividing both sides by 249.6: $h_{center} = \\frac{1000}{249.6}$.",
+      "Calculate the final value: $h_{center} \\approx 4.00641$ ft."
+     ],
+     "agrees_with": "neither"
+    },
+    {
+     "name": "Solver B",
+     "model": "openai/gpt-oss-120b",
+     "answer": "\\frac{1000}{62.4 \\times 4} \\approx 4.01\\,\\text{ft}",
+     "confident": true,
+     "steps": [
+      "Compute the area of the square plate: $A = 2\\,\\text{ft} \\times 2\\,\\text{ft} = 4\\,\\text{ft}^2$.",
+      "For a vertical plane surface, the hydrostatic force is $F = \\gamma \\; A \\; y_c$, where $\\gamma = 62.4\\,\\text{lb/ft}^3$ and $y_c$ is the depth of the centroid.",
+      "Solve for the centroid depth: $y_c = \\dfrac{F}{\\gamma A}$.",
+      "Substitute the known values: $y_c = \\dfrac{1000}{62.4 \\times 4}$.",
+      "Evaluate the expression to obtain $y_c \\approx 4.01\\,\\text{ft}$."
+     ],
+     "agrees_with": "neither"
+    },
+    {
+     "name": "Calculator",
+     "model": "SymPy",
+     "answer": "625/156 (about 4.00641)",
+     "confident": true,
+     "steps": [
+      "From solver A's setup: 1000/(62.4*4) = 625/156 (about 4.00641)",
+      "From solver B's setup: 1000/(62.4*4) = 625/156 (about 4.00641)"
+     ],
+     "agrees_with": "neither"
+    }
+   ],
+   "comparisons": {
+    "book": "different",
+    "student": "different"
+   },
+   "proof": {
+    "expression": "1000/(62.4*4)",
+    "result": "625/156 (about 4.00641)",
+    "python": "from sympy import *\nresult = Integer(1000)/(Rational('62.4')*4)\nprint(result)\nprint(N(result))"
+   },
+   "first_wrong_step": null,
+   "ms": 82
+  }
+ },
+ {
+  "id": "missing-figure",
+  "title": "The question needs its picture",
+  "subject": "Geometry",
+  "question": "Find the area of the shaded region in the figure.",
+  "context": "",
+  "book_answer": "12",
+  "student_answer": "10",
+  "source": {
+   "title": "an example we wrote",
+   "url": "",
+   "license": "with the figure left out on purpose"
+  },
+  "result": {
+   "verdict": "cant_tell",
+   "headline": "We can't tell for sure.",
+   "reason": "The question seems to be missing something, such as a figure, a value or an earlier part. Add it and try again.",
+   "our_answer": null,
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "qwen/qwen3.8-27b",
+     "answer": "DNE",
+     "confident": false,
+     "steps": [
+      "The question asks to find the area of a shaded region in a figure.",
+      "The prompt states that the figure is missing from the provided text.",
+      "Without the figure, the geometric boundaries, dimensions, or functions defining the region are unknown.",
+      "Therefore, the area cannot be calculated."
+     ],
+     "agrees_with": null
+    },
+    {
+     "name": "Solver B",
+     "model": "openai/gpt-oss-120b",
+     "answer": null,
+     "confident": false,
+     "steps": [
+      "Identify the dimensions and shapes shown in the figure.",
+      "Write the formula for the area of each relevant shape (e.g., rectangle, triangle, circle).",
+      "Compute the total area of the larger shape.",
+      "Compute the area of the unshaded part(s).",
+      "Subtract the unshaded area from the total area to obtain the shaded region area."
+     ],
+     "agrees_with": null
+    },
+    {
+     "name": "Calculator",
+     "model": "SymPy",
+     "answer": null,
+     "confident": false,
+     "steps": [],
+     "agrees_with": null
+    }
+   ],
+   "comparisons": {
+    "book": "unknown",
+    "student": "unknown"
+   },
+   "proof": null,
+   "first_wrong_step": null,
+   "ms": 5
+  }
+ }
+]

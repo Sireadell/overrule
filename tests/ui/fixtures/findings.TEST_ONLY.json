@@ -1,0 +1,67 @@
+{
+ "scanned": 240,
+ "books": [
+  {
+   "title": "TEST ONLY Algebra",
+   "license": "CC BY 4.0",
+   "url": "https://example.com/a",
+   "scanned": 180
+  },
+  {
+   "title": "TEST ONLY Calculus",
+   "license": "CC BY-NC-SA 4.0",
+   "url": "https://example.com/b",
+   "scanned": 60
+  }
+ ],
+ "findings": [
+  {
+   "id": "t1",
+   "book": "TEST ONLY Algebra",
+   "location": "Section 2.3, question 14",
+   "url": "https://example.com/book",
+   "question": "Solve $x^2 - 5x + 6 = 0$.",
+   "printed": "x = -2, -3",
+   "correct": "x = 2, 3",
+   "proof": {
+    "expression": "solve(x**2 - 5*x + 6, x)",
+    "result": "[2, 3]",
+    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+   },
+   "status": "accepted",
+   "report_url": "https://example.com/r/1"
+  },
+  {
+   "id": "t2",
+   "book": "TEST ONLY Algebra",
+   "location": "Section 5.1, question 8",
+   "url": "https://example.com/book",
+   "question": "Simplify $\\frac{2}{\\sqrt{2}}$.",
+   "printed": "2\\sqrt{2}",
+   "correct": "\\sqrt{2}",
+   "proof": {
+    "expression": "solve(x**2 - 5*x + 6, x)",
+    "result": "[2, 3]",
+    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+   },
+   "status": "reported",
+   "report_url": null
+  },
+  {
+   "id": "t3",
+   "book": "TEST ONLY Calculus",
+   "location": "Section 1.2, question 31",
+   "url": "https://example.com/book",
+   "question": "Evaluate $\\int_0^2 3x^2\\,dx$.",
+   "printed": "6",
+   "correct": "8",
+   "proof": {
+    "expression": "solve(x**2 - 5*x + 6, x)",
+    "result": "[2, 3]",
+    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+   },
+   "status": "found",
+   "report_url": null
+  }
+ ]
+}

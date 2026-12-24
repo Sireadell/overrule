@@ -1,0 +1,128 @@
+[
+ {
+  "id": "evil",
+  "title": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+  "subject": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+  "question": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script> $\\href{javascript:window.__pwned=1}{x}$ $\\includegraphics{x}$ $\\frac{1$",
+  "context": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+  "book_answer": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+  "student_answer": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+  "source": {
+   "title": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+   "url": "javascript:window.__pwned=1",
+   "license": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>"
+  },
+  "result": {
+   "verdict": "book_wrong",
+   "headline": "TEST ONLY",
+   "reason": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+   "our_answer": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+   "checks": [
+    {
+     "name": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+     "model": "test-model",
+     "answer": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+     "confident": true,
+     "steps": [
+      "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>"
+     ],
+     "agrees_with": "student"
+    },
+    {
+     "name": "Solver B",
+     "model": "test-model",
+     "answer": "x = 2, 3",
+     "confident": true,
+     "steps": [
+      "The discriminant is \\(25-24=1\\)",
+      "x = \\frac{5 \\pm 1}{2}"
+     ],
+     "agrees_with": "student"
+    },
+    {
+     "name": "Calculator",
+     "model": "test-model",
+     "answer": "x = 2, 3",
+     "confident": true,
+     "steps": [],
+     "agrees_with": "student"
+    }
+   ],
+   "comparisons": {
+    "book": "different",
+    "student": "equal"
+   },
+   "proof": {
+    "expression": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+    "result": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+    "python": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>"
+   },
+   "first_wrong_step": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script>",
+   "ms": 5100
+  },
+  "image": "https://example.com/tracker.png"
+ },
+ {
+  "id": "wide",
+  "title": "Long maths",
+  "subject": "Test subject",
+  "question": "Simplify $\\frac{x^{10}+3x^9-7x^8+12x^7-41x^6+8x^5-13x^4+2x^3-x^2+19x-6}{(x-1)(x+2)(x-3)(x+4)(x-5)(x+6)(x-7)}$ and state every value it leaves out.",
+  "context": "",
+  "book_answer": "\\frac{x^{10}+3x^9-7x^8+12x^7-41x^6+8x^5-13x^4+2x^3-x^2+19x-6}{(x-1)(x+2)(x-3)(x+4)(x-5)(x+6)(x-7)}",
+  "student_answer": "\\frac{x^{10}+3x^9-7x^8+12x^7-41x^6+8x^5-13x^4+2x^3-x^2+19x-6}{(x-1)(x+2)(x-3)(x+4)(x-5)(x+6)(x-7)}+1",
+  "source": {
+   "title": "TEST ONLY Book",
+   "url": "https://example.com/book",
+   "license": "CC BY 4.0"
+  },
+  "result": {
+   "verdict": "student_wrong",
+   "headline": "TEST ONLY",
+   "reason": "Compare $\\frac{x^{10}+3x^9-7x^8+12x^7-41x^6+8x^5-13x^4+2x^3-x^2+19x-6}{(x-1)(x+2)(x-3)(x+4)(x-5)(x+6)(x-7)}$ with yours.",
+   "our_answer": "\\frac{x^{10}+3x^9-7x^8+12x^7-41x^6+8x^5-13x^4+2x^3-x^2+19x-6}{(x-1)(x+2)(x-3)(x+4)(x-5)(x+6)(x-7)}",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "test-model",
+     "answer": "\\frac{x^{10}+3x^9-7x^8+12x^7-41x^6+8x^5-13x^4+2x^3-x^2+19x-6}{(x-1)(x+2)(x-3)(x+4)(x-5)(x+6)(x-7)}",
+     "confident": true,
+     "steps": [
+      "Factor: $x^2-5x+6=(x-2)(x-3)$",
+      "So $x=2$ or $x=3$"
+     ],
+     "agrees_with": "book"
+    },
+    {
+     "name": "Solver B",
+     "model": "test-model",
+     "answer": "x^2+\\frac{1}{2\\sqrt{x}}",
+     "confident": true,
+     "steps": [
+      "The discriminant is \\(25-24=1\\)",
+      "x = \\frac{5 \\pm 1}{2}"
+     ],
+     "agrees_with": "book"
+    },
+    {
+     "name": "Calculator",
+     "model": "test-model",
+     "answer": "x^2+\\frac{1}{2\\sqrt{x}}",
+     "confident": true,
+     "steps": [],
+     "agrees_with": "book"
+    }
+   ],
+   "comparisons": {
+    "book": "equal",
+    "student": "different"
+   },
+   "proof": {
+    "expression": "solve(x**2 - 5*x + 6, x)",
+    "result": "[2, 3]",
+    "python": "print('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')"
+   },
+   "first_wrong_step": "You wrote $\\frac{d}{dx}\\sqrt{x}=\\frac{1}{\\sqrt{x}}$. The power $\\frac12$ comes down in front.",
+   "ms": 5100
+  }
+ }
+]

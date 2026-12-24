@@ -1,0 +1,374 @@
+[
+ {
+  "id": "book",
+  "title": "Two roots",
+  "subject": "Test subject",
+  "question": "Solve $x^2 - 5x + 6 = 0$.",
+  "context": "",
+  "book_answer": "x = -2, -3",
+  "student_answer": "x = 2, 3",
+  "source": {
+   "title": "TEST ONLY Book",
+   "url": "https://example.com/book",
+   "license": "CC BY 4.0"
+  },
+  "result": {
+   "verdict": "book_wrong",
+   "headline": "TEST ONLY",
+   "reason": "Putting $x=-2$ into the equation gives $4+10+6=20$, which isn't $0$.",
+   "our_answer": "x = 2, 3",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "test-model",
+     "answer": "x = 2, 3",
+     "confident": true,
+     "steps": [
+      "Factor: $x^2-5x+6=(x-2)(x-3)$",
+      "So $x=2$ or $x=3$"
+     ],
+     "agrees_with": "student"
+    },
+    {
+     "name": "Solver B",
+     "model": "test-model",
+     "answer": "x = 2, 3",
+     "confident": true,
+     "steps": [
+      "The discriminant is \\(25-24=1\\)",
+      "x = \\frac{5 \\pm 1}{2}"
+     ],
+     "agrees_with": "student"
+    },
+    {
+     "name": "Calculator",
+     "model": "test-model",
+     "answer": "x = 2, 3",
+     "confident": true,
+     "steps": [],
+     "agrees_with": "student"
+    }
+   ],
+   "comparisons": {
+    "book": "different",
+    "student": "equal"
+   },
+   "proof": {
+    "expression": "solve(x**2 - 5*x + 6, x)",
+    "result": "[2, 3]",
+    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+   },
+   "first_wrong_step": null,
+   "ms": 5100
+  }
+ },
+ {
+  "id": "student",
+  "title": "A power rule slip",
+  "subject": "Test subject",
+  "question": "Differentiate $f(x)=\\frac{x^3}{3}+\\sqrt{x}$.",
+  "context": "",
+  "book_answer": "x^2+\\frac{1}{2\\sqrt{x}}",
+  "student_answer": "x^2+\\frac{1}{\\sqrt{x}}",
+  "source": {
+   "title": "TEST ONLY Book",
+   "url": "https://example.com/book",
+   "license": "CC BY 4.0"
+  },
+  "result": {
+   "verdict": "student_wrong",
+   "headline": "TEST ONLY",
+   "reason": "The derivative of $\\sqrt{x}$ is $\\frac{1}{2\\sqrt{x}}$. Your answer is missing the 2.",
+   "our_answer": "x^2+\\frac{1}{2\\sqrt{x}}",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "test-model",
+     "answer": "x^2+\\frac{1}{2\\sqrt{x}}",
+     "confident": true,
+     "steps": [
+      "Factor: $x^2-5x+6=(x-2)(x-3)$",
+      "So $x=2$ or $x=3$"
+     ],
+     "agrees_with": "book"
+    },
+    {
+     "name": "Solver B",
+     "model": "test-model",
+     "answer": "x^2+\\frac{1}{2\\sqrt{x}}",
+     "confident": true,
+     "steps": [
+      "The discriminant is \\(25-24=1\\)",
+      "x = \\frac{5 \\pm 1}{2}"
+     ],
+     "agrees_with": "book"
+    },
+    {
+     "name": "Calculator",
+     "model": "test-model",
+     "answer": "x^2+\\frac{1}{2\\sqrt{x}}",
+     "confident": true,
+     "steps": [],
+     "agrees_with": "book"
+    }
+   ],
+   "comparisons": {
+    "book": "equal",
+    "student": "different"
+   },
+   "proof": {
+    "expression": "solve(x**2 - 5*x + 6, x)",
+    "result": "[2, 3]",
+    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+   },
+   "first_wrong_step": "You wrote $\\frac{d}{dx}\\sqrt{x}=\\frac{1}{\\sqrt{x}}$. The power $\\frac12$ comes down in front.",
+   "ms": 5100
+  }
+ },
+ {
+  "id": "both",
+  "title": "Two different slips",
+  "subject": "Test subject",
+  "question": "Evaluate $\\int_0^2 3x^2\\,dx$.",
+  "context": "",
+  "book_answer": "6",
+  "student_answer": "12",
+  "source": {
+   "title": "TEST ONLY Book",
+   "url": "https://example.com/book",
+   "license": "CC BY 4.0"
+  },
+  "result": {
+   "verdict": "both_wrong",
+   "headline": "TEST ONLY",
+   "reason": "$[x^3]_0^2 = 8-0 = 8$.",
+   "our_answer": "8",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "test-model",
+     "answer": "8",
+     "confident": true,
+     "steps": [
+      "Factor: $x^2-5x+6=(x-2)(x-3)$",
+      "So $x=2$ or $x=3$"
+     ],
+     "agrees_with": "neither"
+    },
+    {
+     "name": "Solver B",
+     "model": "test-model",
+     "answer": "8",
+     "confident": true,
+     "steps": [
+      "The discriminant is \\(25-24=1\\)",
+      "x = \\frac{5 \\pm 1}{2}"
+     ],
+     "agrees_with": "neither"
+    },
+    {
+     "name": "Calculator",
+     "model": "test-model",
+     "answer": "8",
+     "confident": true,
+     "steps": [],
+     "agrees_with": "neither"
+    }
+   ],
+   "comparisons": {
+    "book": "different",
+    "student": "different"
+   },
+   "proof": {
+    "expression": "solve(x**2 - 5*x + 6, x)",
+    "result": "[2, 3]",
+    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+   },
+   "first_wrong_step": null,
+   "ms": 5100
+  }
+ },
+ {
+  "id": "agree",
+  "title": "Same thing, written differently",
+  "subject": "Test subject",
+  "question": "Simplify $\\frac{2}{\\sqrt{2}}$.",
+  "context": "",
+  "book_answer": "\\sqrt{2}",
+  "student_answer": "\\frac{2\\sqrt{2}}{2}",
+  "source": {
+   "title": "TEST ONLY Book",
+   "url": "https://example.com/book",
+   "license": "CC BY 4.0"
+  },
+  "result": {
+   "verdict": "all_agree",
+   "headline": "TEST ONLY",
+   "reason": "Cancel the 2s and both are $\\sqrt{2}$.",
+   "our_answer": "\\sqrt{2}",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "test-model",
+     "answer": "\\sqrt{2}",
+     "confident": true,
+     "steps": [
+      "Factor: $x^2-5x+6=(x-2)(x-3)$",
+      "So $x=2$ or $x=3$"
+     ],
+     "agrees_with": "both"
+    },
+    {
+     "name": "Solver B",
+     "model": "test-model",
+     "answer": "\\sqrt{2}",
+     "confident": true,
+     "steps": [
+      "The discriminant is \\(25-24=1\\)",
+      "x = \\frac{5 \\pm 1}{2}"
+     ],
+     "agrees_with": "both"
+    },
+    {
+     "name": "Calculator",
+     "model": "test-model",
+     "answer": "\\sqrt{2}",
+     "confident": true,
+     "steps": [],
+     "agrees_with": "both"
+    }
+   ],
+   "comparisons": {
+    "book": "equal",
+    "student": "equal"
+   },
+   "proof": {
+    "expression": "solve(x**2 - 5*x + 6, x)",
+    "result": "[2, 3]",
+    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+   },
+   "first_wrong_step": null,
+   "ms": 5100
+  }
+ },
+ {
+  "id": "unsure",
+  "title": "A question with a missing diagram",
+  "subject": "Test subject",
+  "question": "Find the area of the shaded region.",
+  "context": "",
+  "book_answer": "12\\pi",
+  "student_answer": "9\\pi",
+  "source": {
+   "title": "TEST ONLY Book",
+   "url": "https://example.com/book",
+   "license": "CC BY 4.0"
+  },
+  "result": {
+   "verdict": "cant_tell",
+   "headline": "TEST ONLY",
+   "reason": "The two solvers got different answers, so neither one counts. The question refers to a diagram we can't see.",
+   "our_answer": null,
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "test-model",
+     "answer": "9\\pi",
+     "confident": false,
+     "steps": [
+      "Take the radius as 3"
+     ],
+     "agrees_with": "student"
+    },
+    {
+     "name": "Solver B",
+     "model": "test-model",
+     "answer": "16\\pi - 4",
+     "confident": false,
+     "steps": [
+      "Take the radius as 4"
+     ],
+     "agrees_with": "neither"
+    },
+    {
+     "name": "Calculator",
+     "model": "test-model",
+     "answer": null,
+     "confident": false,
+     "steps": [],
+     "agrees_with": null
+    }
+   ],
+   "comparisons": {
+    "book": "unknown",
+    "student": "unknown"
+   },
+   "proof": null,
+   "first_wrong_step": null,
+   "ms": 5100
+  }
+ },
+ {
+  "id": "nostudent",
+  "title": "Checking only the book",
+  "subject": "Test subject",
+  "question": "Solve $x^2 - 5x + 6 = 0$.",
+  "context": "",
+  "book_answer": "x = 2, 3",
+  "student_answer": "",
+  "source": {
+   "title": "TEST ONLY Book",
+   "url": "https://example.com/book",
+   "license": "CC BY 4.0"
+  },
+  "result": {
+   "verdict": "all_agree",
+   "headline": "TEST ONLY",
+   "reason": "",
+   "our_answer": "x = 2, 3",
+   "checks": [
+    {
+     "name": "Solver A",
+     "model": "test-model",
+     "answer": "x = 2, 3",
+     "confident": true,
+     "steps": [
+      "Factor: $x^2-5x+6=(x-2)(x-3)$",
+      "So $x=2$ or $x=3$"
+     ],
+     "agrees_with": "book"
+    },
+    {
+     "name": "Solver B",
+     "model": "test-model",
+     "answer": "x = 2, 3",
+     "confident": true,
+     "steps": [
+      "The discriminant is \\(25-24=1\\)",
+      "x = \\frac{5 \\pm 1}{2}"
+     ],
+     "agrees_with": "book"
+    },
+    {
+     "name": "Calculator",
+     "model": "test-model",
+     "answer": "x = 2, 3",
+     "confident": true,
+     "steps": [],
+     "agrees_with": "book"
+    }
+   ],
+   "comparisons": {
+    "book": "equal",
+    "student": null
+   },
+   "proof": {
+    "expression": "solve(x**2 - 5*x + 6, x)",
+    "result": "[2, 3]",
+    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+   },
+   "first_wrong_step": null,
+   "ms": 5100
+  }
+ }
+]
