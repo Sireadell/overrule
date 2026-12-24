@@ -1,0 +1,298 @@
+{
+ "scanned": 4467,
+ "scanned_note": "The count is of printed calculations, solutions and table rows that a program could recompute, not of whole exercises. Our own code flagged 162 of them and we read each one by hand.",
+ "books": [
+  {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "license": "CC BY 4.0",
+   "url": "https://github.com/PCCMathSAC/orcca",
+   "scanned": 2579
+  },
+  {
+   "title": "APEX Calculus",
+   "license": "CC BY-NC 4.0",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX",
+   "scanned": 1539
+  },
+  {
+   "title": "Discrete Mathematics: An Open Introduction, 4th edition",
+   "license": "CC BY-NC-SA 4.0",
+   "url": "https://github.com/oscarlevin/discrete-book",
+   "scanned": 349
+  }
+ ],
+ "findings": [
+  {
+   "id": "orcca-table-x2",
+   "book": "ORCCA: Open Resources for Community College Algebra",
+   "location": "Graphing equations, table for y = x^2",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-graphing-equations.ptx#L899",
+   "question": "In the table of points for $y=x^2$, the row for $x=1$ works out $y=1$ and then prints the wrong point.",
+   "printed": "$(0,1)$",
+   "correct": "$(1,1)$",
+   "proof": {
+    "expression": "(1, 1^2)",
+    "result": "(1, 1)",
+    "python": "x = 1\nprint((x, x**2))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "orcca-order-of-operations",
+   "book": "ORCCA: Open Resources for Community College Algebra",
+   "location": "Order of operations, worked solution",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-order-of-operations.ptx#L583",
+   "question": "Work out $\\left(20-4^2\\right)\\div(4-6)^3$. The worked solution drops the division sign and multiplies instead. The answer box in the book has the right value.",
+   "printed": "$-32$",
+   "correct": "$-\\frac{1}{2}$",
+   "proof": {
+    "expression": "(20 - 4^2) / (4 - 6)^3",
+    "result": "-1/2",
+    "python": "from fractions import Fraction\nprint(Fraction(20 - 4**2, (4 - 6)**3))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "orcca-percent-24",
+   "book": "ORCCA: Open Resources for Community College Algebra",
+   "location": "Percentages, worked solution, 30% of $24.00",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-percentages.ptx#L169",
+   "question": "What is 30% of 24.00 dollars? The answer box in the book accepts 7.20, but the worked solution under it ends at $x=8$.",
+   "printed": "$x=8$",
+   "correct": "$x=7.2$",
+   "proof": {
+    "expression": "0.30*24",
+    "result": "7.2",
+    "python": "from fractions import Fraction\nprint(float(Fraction(30, 100) * 24))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "orcca-linear-equation",
+   "book": "ORCCA: Open Resources for Community College Algebra",
+   "location": "Review of solving quadratic equations, answer to a linear equation",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/review-solving-quadratic-equations.ptx#L482",
+   "question": "Solve $16x-2(3x-1)=7$. The book contradicts itself here: the exercise and the working say $=7$, but the sentence above the working says $=3$. The working also turns $-2(-1)$ into $+3$ when it is $+2$. With $7$ the answer is $\\frac{1}{2}$, with $3$ it is $\\frac{1}{10}$, so $\\frac{2}{5}$ is wrong either way. This page is in the book's source and its 2nd edition, but not in the current 3rd edition.",
+   "printed": "$x=\\frac{2}{5}$",
+   "correct": "$x=\\frac{1}{2}$",
+   "proof": {
+    "expression": "solve 16x - 2(3x - 1) = 7",
+    "result": "1/2\nwith 3: 1/10",
+    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(16*x - 2*(3*x - 1) - 7, x)[0])\nprint('with 3:', solve(16*x - 2*(3*x - 1) - 3, x)[0])"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "orcca-cube-root-equation",
+   "book": "ORCCA: Open Resources for Community College Algebra",
+   "location": "Review of graphs and equations, answer to a cube root equation",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/review-graphs-and-equations.ptx#L1613",
+   "question": "Solve $3=\\sqrt[3]{5-2x}$. Partway through, the book's solution swaps $5-2x$ for $6x-5$. Its answer is right for $6x-5$ and wrong for the $5-2x$ it was asked about. Cubing both sides of the stated equation gives $27=5-2x$. This page is in the book's source and its 2nd edition, but not in the current 3rd edition.",
+   "printed": "$x=\\frac{16}{3}$",
+   "correct": "$x=-11$",
+   "proof": {
+    "expression": "solve 27 = 5 - 2x",
+    "result": "-11",
+    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(5 - 2*x - 27, x)[0])"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "orcca-table-3x2",
+   "book": "ORCCA: Open Resources for Community College Algebra",
+   "location": "Overview of graphing, table for y = -3x^2",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-overview-of-graphing.ptx#L2007",
+   "question": "In the table for $y=-3x^2$, the row for $x=-1$ works out $y=-3$ and then prints the wrong point. The same table is repeated in the review section. This page is in the book's source and its 2nd edition, but not in the current 3rd edition.",
+   "printed": "$(-1,3)$",
+   "correct": "$(-1,-3)$",
+   "proof": {
+    "expression": "(-1, -3*(-1)^2)",
+    "result": "(-1, -3)",
+    "python": "x = -1\nprint((x, -3 * x**2))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "orcca-table-x2-minus-3",
+   "book": "ORCCA: Open Resources for Community College Algebra",
+   "location": "Key features of quadratic graphs, table for y = x^2 - 3",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-key-features-of-quadratic-graphs.ptx#L1748",
+   "question": "The table for $y=x^2-3$ at $x=-3,-2,-1,1,2,3$ has all six of these values wrong. This page is in the book's source and its 2nd edition, but not in the current 3rd edition.",
+   "printed": "$4,-1,-4,-4,-1,4$",
+   "correct": "$6,1,-2,-2,1,6$",
+   "proof": {
+    "expression": "x^2 - 3 at x = -3, -2, -1, 1, 2, 3",
+    "result": "[6, 1, -2, -2, 1, 6]",
+    "python": "print([x**2 - 3 for x in (-3, -2, -1, 1, 2, 3)])"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "orcca-table-line",
+   "book": "ORCCA: Open Resources for Community College Algebra",
+   "location": "Review of graphs and equations, table for y = (5/3)x - 3",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/review-graphs-and-equations.ptx#L70",
+   "question": "The table for $y=\\frac{5}{3}x-3$ prints three points that are not on the line. This page is in the book's source and its 2nd edition, but not in the current 3rd edition.",
+   "printed": "$(1,-8),\\ (2,-3),\\ (4,7)$",
+   "correct": "$(-3,-8),\\ (0,-3),\\ (6,7)$",
+   "proof": {
+    "expression": "x that gives y = -8, -3 and 7",
+    "result": "[(-3, -8), (0, -3), (6, 7)]",
+    "python": "from fractions import Fraction\nprint([(int((y + 3) / Fraction(5, 3)), y) for y in (-8, -3, 7)])"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "orcca-table-heading",
+   "book": "ORCCA: Open Resources for Community College Algebra",
+   "location": "Overview of graphing, heading of the table for y = -x^2 - 2x - 3",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-overview-of-graphing.ptx#L2051",
+   "question": "The values in this table belong to $y=-x^2-2x-3$, but its heading names a different equation. At $x=1$ the table says $-6$, and $-3x^2$ would give $-3$. The same table is repeated in the review section. This page is in the book's source and its 2nd edition, but not in the current 3rd edition.",
+   "printed": "$y=-3x^2$",
+   "correct": "$y=-x^2-2x-3$",
+   "proof": {
+    "expression": "-x^2 - 2x - 3 at x = 1",
+    "result": "-6",
+    "python": "x = 1\nprint(-x**2 - 2*x - 3)"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "orcca-table-co2",
+   "book": "ORCCA: Open Resources for Community College Algebra",
+   "location": "Overview of graphing, carbon dioxide table",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-overview-of-graphing.ptx#L848",
+   "question": "One row of a table pairs $x=58$ with $312$ and then prints the point without its 8. This page is in the book's source and its 2nd edition, but not in the current 3rd edition.",
+   "printed": "$(5,312)$",
+   "correct": "$(58,312)$",
+   "proof": {
+    "expression": "(58, 312)",
+    "result": "(58, 312)",
+    "python": "row = {'x': 58, 'y': 312}\nprint((row['x'], row['y']))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "apex-surface-area",
+   "book": "APEX Calculus",
+   "location": "Surface area, ex-surface-area-compute-2",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_surface_area.ptx#L1305",
+   "question": "Find the area of the plane $z=2x+2y+2$ over the triangle with corners $(0,0)$, $(1,0)$ and $(0,1)$.",
+   "printed": "$18$",
+   "correct": "$\\frac{3}{2}$",
+   "proof": {
+    "expression": "integral of sqrt(1 + 2^2 + 2^2) over the triangle",
+    "result": "3/2",
+    "python": "from sympy import symbols, integrate, sqrt\nx, y = symbols('x y')\nprint(integrate(sqrt(1 + 2**2 + 2**2), (y, 0, 1 - x), (x, 0, 1)))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "apex-double-polar",
+   "book": "APEX Calculus",
+   "location": "Double integrals in polar coordinates, ex-double-int-polar-setup-8",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_double_int_polar.ptx#L1196",
+   "question": "Integrate $\\frac{x-y}{x+y}$ over the part of the unit disc with $0\\le\\theta\\le\\frac{\\pi}{4}$.",
+   "printed": "$\\ln 2$",
+   "correct": "$\\frac{1}{4}\\ln 2$",
+   "proof": {
+    "expression": "integral of (cos t - sin t)/(cos t + sin t) * r, r from 0 to 1, t from 0 to pi/4",
+    "result": "0.173287 = ln(2)/4 = 0.173287",
+    "python": "from mpmath import quad, cos, sin, pi, log\nv = quad(lambda t: (cos(t) - sin(t)) / (cos(t) + sin(t)) / 2, [0, pi / 4])\nprint(round(float(v), 6), '= ln(2)/4 =', round(float(log(2) / 4), 6))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "apex-total-distance",
+   "book": "APEX Calculus",
+   "location": "The Fundamental Theorem of Calculus, total distance",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_FTC.ptx#L803",
+   "question": "A ball moves with velocity $v(t)=-32t+20$ feet per second. How far does it travel in total from $t=0$ to $t=1$? It turns round at $t=\\frac{5}{8}$.",
+   "printed": "$9\\text{ ft}$",
+   "correct": "$8.5\\text{ ft}$",
+   "proof": {
+    "expression": "integral of |-32t + 20| from 0 to 1",
+    "result": "17/2",
+    "python": "from sympy import symbols, integrate, Rational\nt = symbols('t')\nturn = Rational(5, 8)\nprint(integrate(-32*t + 20, (t, 0, turn)) - integrate(-32*t + 20, (t, turn, 1)))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "apex-sling",
+   "book": "APEX Calculus",
+   "location": "Motion along a curve, ex-vector-motion-projectile-2b",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_vvf_motion.ptx#L2379",
+   "question": "A 3 ft sling turns 4 times a second. How fast does the stone leave it? The exact form $24\\pi$ in the book is right, its decimal is not.",
+   "printed": "$51.4\\text{ ft/s}$",
+   "correct": "$75.4\\text{ ft/s}$",
+   "proof": {
+    "expression": "2*pi*3*4",
+    "result": "75.4",
+    "python": "from math import pi\nprint(round(2 * pi * 3 * 4, 1))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "apex-solid-mass",
+   "book": "APEX Calculus",
+   "location": "Triple integration, mass of a solid, worked example",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_triple_int.ptx#L3383",
+   "question": "Find the mass of the solid inside $x^2+y^2=1$, between $z=0$ and $z=-y$, with density $10+x^2+5y-5z$. The decimal in the book, 3.855, is right. The exact form beside it is not.",
+   "printed": "$\\frac{64}{5}-\\frac{15\\pi}{16}$",
+   "correct": "$\\frac{34}{5}-\\frac{15\\pi}{16}$",
+   "proof": {
+    "expression": "integral of the density over the solid",
+    "result": "34/5 - 15*pi/16 = 3.855",
+    "python": "from sympy import symbols, integrate, sin, cos, pi, N\nr, t, z = symbols('r t z')\nd = 10 + (r*cos(t))**2 + 5*r*sin(t) - 5*z\nm = integrate(integrate(integrate(d*r, (z, 0, -r*sin(t))), (r, 0, 1)), (t, pi, 2*pi))\nprint(m, '=', N(m, 4))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "apex-triple-fraction",
+   "book": "APEX Calculus",
+   "location": "Triple integration, ex-triple-int-center-mass-4",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_triple_int.ptx#L4974",
+   "question": "Find the mass of the solid bounded by $z=0$, $z=2y$ and $y=4-x^2$, with density $y^2$. The decimal in the book, 208.05, is right. The fraction beside it is not.",
+   "printed": "$\\frac{65{,}536}{15}$",
+   "correct": "$\\frac{65{,}536}{315}$",
+   "proof": {
+    "expression": "integral of y^2 over the solid",
+    "result": "65536/315",
+    "python": "from sympy import symbols, integrate\nx, y, z = symbols('x y z')\nprint(integrate(y**2, (z, 0, 2*y), (y, 0, 4 - x**2), (x, -2, 2)))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
+   "id": "apex-fluid-force-depth",
+   "book": "APEX Calculus",
+   "location": "Fluid forces, ex-fluid-force-depth-2",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_fluid_force.ptx#L1641",
+   "question": "A 2 ft by 2 ft plate hangs upright in water that weighs $62.4$ pounds per cubic foot. How deep is its center when the force on one side is 1000 pounds? The circular plate in the exercise before it is keyed correctly at 5.1 ft.",
+   "printed": "$4.1\\text{ ft}$",
+   "correct": "$4.006\\text{ ft}$",
+   "proof": {
+    "expression": "1000 / (62.4 * 4)",
+    "result": "4.006",
+    "python": "print(round(1000 / (62.4 * 4), 3))"
+   },
+   "status": "found",
+   "report_url": null
+  }
+ ]
+}
