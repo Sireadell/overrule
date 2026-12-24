@@ -1,0 +1,442 @@
+[
+ {
+  "id": "orcca-0031",
+  "context": "",
+  "question": "Rationalize the denominator in $\\frac{\\sqrt{3}}{3-2\\sqrt{3}}$.",
+  "key": "-sqrt(3)-4",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-rationalizing-the-denominator.ptx#L376",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "orcca-0006",
+  "context": "",
+  "question": "Solve the equation $\\frac{7H}{12}=\\frac{2}{3}$ for $H$.",
+  "key": "{8/14}",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-solving-one-step-equations.ptx#L1213",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "apex-0417",
+  "context": "Write the equation of the hyperbola in standard form.",
+  "question": "$x^2-10y^2+40y=30$",
+  "key": "$(y-2)^2-\\frac{x^2}{10}=1$",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_conic_sections.ptx#L3237",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "orcca-0040",
+  "context": "",
+  "question": "Factor $m^2-6m-40$.",
+  "key": "(m+4)(m-10)",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-factoring-trinomials-with-leading-coefficient-one.ptx#L520",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "orcca-0057",
+  "context": "",
+  "question": "The NASDAQ Composite Index measures how well a portion of the stock market is doing. Suppose $N(t)$ is the value of the index $t$ days after January 1, 2018. A formula for $N$ is $N(t)=3.34t^2+26.2t+6980$. What if you wanted a new function, $B$, that gives the value of the NASDAQ index $t$ days before January 1, 2018? Technically, $t$ days before is the same as negative $t$ days after. So $B(t)$ is the same as $N(-t)$, and now the expression $N(-t)$ means something. Find a simplified formula for $N(-t)$. $N(-t)=$",
+  "key": "3.34t^2-26.2t+6980",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-simplifying-expressions-with-function-notation.ptx#L154",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "orcca-0019",
+  "context": "",
+  "question": "Sayid scored $\\frac{21}{25}$ on a recent exam. Build up this fraction so that the denominator is $100$, so that Sayid can understand what percent score he earned.",
+  "key": "84/100",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-fractions-and-fraction-arithmetic.ptx#L536",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "apex-0582",
+  "context": "Solve the given initial value problems.",
+  "question": "Find $\\vec r(t)$, given that $\\vec r''(t) = \\langle \\cos(t),\\sin(t),e^t\\rangle$, $\\vec r'(0) = \\langle 0,0,0\\rangle$ and $\\vec r(0) = \\langle 0,0,0\\rangle$.",
+  "key": "$\\vec r(t) = \\langle -\\cos(t) +1,t-\\sin(t),e^t-t-3 \\rangle$",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_vvf_calc.ptx#L2727",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "discrete-0000",
+  "context": "Let $P(x)$ be the predicate, \"$17x + 1$ is even.\"",
+  "question": "Is $P(15)$ true or false?",
+  "key": "$P(15)$ is true, since $17 \\cdot 15 + 1 = 256$ is even.",
+  "source": {
+   "title": "Discrete Mathematics: An Open Introduction, 4th edition",
+   "url": "https://github.com/oscarlevin/discrete-book/blob/1a2005c6797bec10289f09e706f81c6c4b809a52/source/practice/logic-statements.ptx#L156",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ {
+  "id": "apex-0124",
+  "context": "Evaluate the given limit using l'Hospital's rule.",
+  "question": "$\\lim\\limits_{x\\to \\pi/2} tan(x) cos(x)$",
+  "key": "2",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_lhopitals_rule.ptx#L1697",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "apex-0241",
+  "context": "",
+  "question": "A 20 lb weight is attached to a spring. The weight rests on the spring, compressing the spring from a natural length of 1 ft to 6 in. How much work is done in lifting the box 1.5 ft (i.e, the spring will be stretched 1 ft beyond its natural length)?",
+  "key": "46 ft-lb",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_work.ptx#L1386",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "orcca-0008",
+  "context": "",
+  "question": "Your savings account starts with $\\$500$. Then each month, there is an automatic deposit of $\\$150$. You need $\\$1700$ to afford a deposit on a new apartment. How long will this take?",
+  "key": "10 months",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-solving-multistep-linear-equations.ptx#L225",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "apex-0040",
+  "context": "Evaluate the given indefinite integral.",
+  "question": "$\\int xe^{x^2}\\, dx$",
+  "key": "1/2*e^(x^2)",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_IBP.ptx#L1004",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "apex-0240",
+  "context": "",
+  "question": "A force of $f$ N stretches a spring $d$ m from its natural length. How much work is performed in stretching the spring?",
+  "key": "$f\\cdot d/4$ J",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_work.ptx#L1371",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "discrete-0017",
+  "context": "",
+  "question": "Find a closed formula for the $n$th term of the sequence with generating function $\\dfrac{3x}{1-4x} + \\dfrac{1}{1-x}$.",
+  "key": "$a_n = 3\\cdot 4^{n-3} + 1$.",
+  "source": {
+   "title": "Discrete Mathematics: An Open Introduction, 4th edition",
+   "url": "https://github.com/oscarlevin/discrete-book/blob/1a2005c6797bec10289f09e706f81c6c4b809a52/source/exercises/addtops-genfun.ptx#L188",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ {
+  "id": "orcca-0039",
+  "context": "",
+  "question": "Factor $6t^6+9t^4+2t^2+3$.",
+  "key": "(2t^2+3)(3t^4+1)",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-factoring-by-grouping.ptx#L267",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "orcca-0051",
+  "context": "",
+  "question": "Use graphing technology to solve the inequality $10x^2-11x+7\\leq7$. State the solution set using interval notation, and approximate if necessary.",
+  "key": "[1,1.1]",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-using-technology-to-explore-functions.ptx#L3109",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "orcca-0029",
+  "context": "",
+  "question": "Expand $\\left(x^7+9\\right)\\left(x^7-9\\right)$.",
+  "key": "x^14-81",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-special-patterns-with-multiplying-polynomials.ptx#L561",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "apex-0423",
+  "context": "Eliminate the parameter in the given parametric equations.",
+  "question": "$x=e^t$, $y=e^{3t}-3$",
+  "key": "$y=x^3-3$",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_param_eqs.ptx#L2583",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "orcca-0037",
+  "context": "",
+  "question": "Factor $x^3+4x^2+2x+8$.",
+  "key": "(x+4)(x^2+2)",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-factoring-by-grouping.ptx#L155",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "apex-0084",
+  "context": "Evaluate the given indefinite integral.",
+  "question": "Evaluate the indefinite integral $\\int \\sinh(x) \\cosh(x) \\, dx$.",
+  "key": "1/2*sinh(x)^2",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_hyperbolic.ptx#L2115",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "orcca-0048",
+  "context": "",
+  "question": "A change machine lets you put in an $x$-dollar bill, and gives you $f(x)$ nickels in return equal in value to $x$ dollars. Any current, legal denomination of US paper money can be fed to the change machine. What is the domain of $f$?",
+  "key": "{1,2,5,10,20,50,200}",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-domain-and-range.ptx#L514",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "orcca-0028",
+  "context": "",
+  "question": "Expand $(4x+2)(4x-2)$.",
+  "key": "16x^2-8",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-special-patterns-with-multiplying-polynomials.ptx#L536",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "orcca-0022",
+  "context": "",
+  "question": "Simplify $(20-4^2)\\div(4-6)^3$.",
+  "key": "-1/2",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-order-of-operations.ptx#L558",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "orcca-0023",
+  "context": "",
+  "question": "There are four positive, even, one-digit numbers. Express this collection of four numbers using set notation.",
+  "key": "{2,4,6,8}",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-set-notation-and-types-of-numbers.ptx#L640",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "orcca-0050",
+  "context": "",
+  "question": "Use graphing technology to solve the inequality $-x^2+4x-7 > -12$. State the solution set using interval notation, and approximate if necessary.",
+  "key": "(-3,5)",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-using-technology-to-explore-functions.ptx#L3090",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "apex-0664",
+  "context": "A function $f(x,y)$ and a point $P$ are given. Investigate the directions of maximal increase and decrease, as indicated. Note: these are the same functions and points as in Exercises. $f(x,y) = -x^2y+xy^2+xy$, $P= (2,1)$",
+  "question": "Find the direction of maximal increase of $f$ at $P$.",
+  "key": "$\\nabla f(2,1) = \\langle -2,2\\rangle$",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_directional_derivative.ptx#L1790",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "orcca-0015",
+  "context": "",
+  "question": "Find the slope-intercept form of an equation for the line that passes through the points $(-3,150)$ and $(0,30)$.",
+  "key": "y=-40x+60",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-slope-intercept-form.ptx#L1234",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "apex-0491",
+  "context": "Find the dot product of the given vectors.",
+  "question": "$\\vec u = \\langle 2,-4\\rangle$, $\\vec v = \\langle 3,7\\rangle$",
+  "key": "-24",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_dot_product.ptx#L2010",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "apex-0099",
+  "context": "Evaluate the given limit using l'Hospital's rule.",
+  "question": "$\\lim\\limits_{x\\to \\infty} \\frac{x^4}{e^x}$",
+  "key": "3",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_lhopitals_rule.ptx#L1111",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "discrete-0015",
+  "context": "",
+  "question": "Use multiplication to find the generating function for the sequence of partial sums of Fibonacci numbers, $S_0, S_1, S_2, \\ldots$ where $S_0 = F_0$, $S_1 = F_0 + F_1$, $S_2 = F_0 + F_1 + F_2$, $S_3 = F_0 + F_1 + F_2 + F_3$ and so on.",
+  "key": "$\\dfrac{x}{(1-x)(4-x-x^2)}$.",
+  "source": {
+   "title": "Discrete Mathematics: An Open Introduction, 4th edition",
+   "url": "https://github.com/oscarlevin/discrete-book/blob/1a2005c6797bec10289f09e706f81c6c4b809a52/source/exercises/addtops-genfun.ptx#L158",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ {
+  "id": "orcca-0025",
+  "context": "",
+  "question": "There are about $10^{19}$ grains of sand on Earth. On average there are also about $10^{19}$ atoms in a grain of sand. Using these numbers, how many total atoms are there on Earth in grains of sand?",
+  "key": "10^38",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-introduction-to-exponent-properties.ptx#L1458",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "apex-0552",
+  "context": "Find the indicated distance.",
+  "question": "Find the distance between the parallel planes $2(x-1)+2(y+1)+(z-2)=0$ and $2(x-3)+2(y-1)+(z-3)=0$.",
+  "key": "3",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_planes.ptx#L2245",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "orcca-0058",
+  "context": "",
+  "question": "If $q(x)=x+\\sqrt{x+8}$, find and simplify a formula for $q(x+5)$. $q(x+5)=$",
+  "key": "x+6+sqrt(x+13)",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-simplifying-expressions-with-function-notation.ptx#L282",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "orcca-0024",
+  "context": "",
+  "question": "There are six two-digit perfect square numbers. Express this collection of six numbers using set notation.",
+  "key": "{16,25,36,49,64,81}",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-set-notation-and-types-of-numbers.ptx#L661",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "apex-0200",
+  "context": "Use the Shell Method to find the volume of the solid of revolution formed by revloving the given region about each of the given axes. Region bounded by $y=2x$, $y=x$ and $x=2$. Earlier parts: Rotate about the $y$ axis.",
+  "question": "Rotate about $x=2$.",
+  "key": "$8\\pi/6$",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_shell_method.ptx#L2520",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "apex-0512",
+  "context": "Vectors $\\vec u$ and $\\vec v$ are given. Compute $\\vec u\\times\\vec v$ and check that this vector is orthogonal to both $\\vec u$ and $\\vec v$.",
+  "question": "Let $\\vec u = \\langle 1, 5, -4\\rangle$, $\\vec v = \\langle -2, -10, 8\\rangle$.",
+  "key": "<0, 0, 0>",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_cross_product.ptx#L1639",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "discrete-0008",
+  "context": "",
+  "question": "After another gym class you are tasked with putting the 14 identical dodgeballs away into 5 bins. This time, no bin can hold more than 6 balls. How many ways can you clean up?",
+  "key": "C(18,4) - (C(5,1)*C(11,4) - C(5,2)*C(4,4))",
+  "source": {
+   "title": "Discrete Mathematics: An Open Introduction, 4th edition",
+   "url": "https://github.com/oscarlevin/discrete-book/blob/1a2005c6797bec10289f09e706f81c6c4b809a52/source/practice/counting-advPIE.ptx#L14",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ {
+  "id": "orcca-0005",
+  "context": "",
+  "question": "Solve the equation $-\\frac{3}{5}x=11$ for $x$.",
+  "key": "{-56/3}",
+  "source": {
+   "title": "ORCCA: Open Resources for Community College Algebra",
+   "url": "https://github.com/PCCMathSAC/orcca/blob/466b462bf1c20ca264f7b4e6280adffbcad0918f/src/section-solving-one-step-equations.ptx#L1122",
+   "license": "CC BY 4.0"
+  }
+ },
+ {
+  "id": "apex-0100",
+  "context": "Evaluate the given limit using l'Hospital's rule.",
+  "question": "$\\lim\\limits_{x\\to \\infty} \\frac{sqrt(x)}{e^x}$",
+  "key": "0",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_lhopitals_rule.ptx#L1132",
+   "license": "CC BY-NC 4.0"
+  }
+ },
+ {
+  "id": "apex-0171",
+  "context": "Use the Disk/Washer Method to find the volume of the solid of revolution formed by rotating the given region about each of the given axes. The triangle with vertices $(1,1)$, $(1,2)$ and $(2,1)$. Earlier parts: Roate about the $x$ axis. / Roate about $y=2$. / Rotate about the $y$ axis.",
+  "question": "Rotate about $x=1$.",
+  "key": "$\\pi/5$",
+  "source": {
+   "title": "APEX Calculus",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_disk.ptx#L2834",
+   "license": "CC BY-NC 4.0"
+  }
+ }
+]

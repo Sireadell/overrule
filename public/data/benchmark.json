@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-24",
+ "n": 0,
+ "planted": 0,
+ "clean": 0,
+ "caught": 0,
+ "missed": 0,
+ "cant_tell_planted": 0,
+ "false_blame": 0,
+ "passed": 0,
+ "cant_tell_clean": 0,
+ "baseline": {
+  "name": "One strong AI, asked once",
+  "caught": 0,
+  "missed": 0,
+  "cant_tell_planted": 0,
+  "false_blame": 0,
+  "passed": 0,
+  "cant_tell_clean": 0
+ },
+ "real_book_errors": {
+  "n": 0,
+  "ours_caught": 0,
+  "baseline_caught": 0,
+  "items": []
+ },
+ "notes": []
+}

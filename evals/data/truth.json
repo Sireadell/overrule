@@ -1,0 +1,162 @@
+{
+ "orcca-0031": {
+  "planted": true,
+  "printed": "-sqrt(3)-2"
+ },
+ "orcca-0024": {
+  "planted": false,
+  "printed": "{16,25,36,49,64,81}"
+ },
+ "orcca-0005": {
+  "planted": true,
+  "printed": "{-55/3}"
+ },
+ "orcca-0022": {
+  "planted": false,
+  "printed": "-1/2"
+ },
+ "orcca-0058": {
+  "planted": true,
+  "printed": "x+5+sqrt(x+13)"
+ },
+ "orcca-0019": {
+  "planted": false,
+  "printed": "84/100"
+ },
+ "orcca-0050": {
+  "planted": true,
+  "printed": "(-1,5)"
+ },
+ "orcca-0057": {
+  "planted": false,
+  "printed": "3.34t^2-26.2t+6980"
+ },
+ "orcca-0015": {
+  "planted": true,
+  "printed": "y=-40x+30"
+ },
+ "orcca-0037": {
+  "planted": false,
+  "printed": "(x+4)(x^2+2)"
+ },
+ "orcca-0028": {
+  "planted": true,
+  "printed": "16x^2-4"
+ },
+ "orcca-0025": {
+  "planted": false,
+  "printed": "10^38"
+ },
+ "orcca-0048": {
+  "planted": true,
+  "printed": "{1,2,5,10,20,50,100}"
+ },
+ "orcca-0040": {
+  "planted": false,
+  "printed": "(m+4)(m-10)"
+ },
+ "orcca-0008": {
+  "planted": true,
+  "printed": "8 months"
+ },
+ "orcca-0023": {
+  "planted": false,
+  "printed": "{2,4,6,8}"
+ },
+ "orcca-0006": {
+  "planted": true,
+  "printed": "{8/7}"
+ },
+ "orcca-0039": {
+  "planted": false,
+  "printed": "(2t^2+3)(3t^4+1)"
+ },
+ "orcca-0051": {
+  "planted": true,
+  "printed": "[0,1.1]"
+ },
+ "orcca-0029": {
+  "planted": false,
+  "printed": "x^14-81"
+ },
+ "apex-0240": {
+  "planted": true,
+  "printed": "$f\\cdot d/2$ J"
+ },
+ "apex-0423": {
+  "planted": false,
+  "printed": "$y=x^3-3$"
+ },
+ "apex-0200": {
+  "planted": true,
+  "printed": "$8\\pi/3$"
+ },
+ "apex-0552": {
+  "planted": false,
+  "printed": "3"
+ },
+ "apex-0491": {
+  "planted": true,
+  "printed": "-22"
+ },
+ "apex-0100": {
+  "planted": false,
+  "printed": "0"
+ },
+ "apex-0241": {
+  "planted": true,
+  "printed": "45 ft-lb"
+ },
+ "apex-0040": {
+  "planted": false,
+  "printed": "1/2*e^(x^2)"
+ },
+ "apex-0099": {
+  "planted": true,
+  "printed": "0"
+ },
+ "apex-0512": {
+  "planted": false,
+  "printed": "<0, 0, 0>"
+ },
+ "apex-0171": {
+  "planted": true,
+  "printed": "$\\pi/3$"
+ },
+ "apex-0084": {
+  "planted": false,
+  "printed": "1/2*sinh(x)^2"
+ },
+ "apex-0124": {
+  "planted": true,
+  "printed": "1"
+ },
+ "apex-0664": {
+  "planted": false,
+  "printed": "$\\nabla f(2,1) = \\langle -2,2\\rangle$"
+ },
+ "apex-0582": {
+  "planted": true,
+  "printed": "$\\vec r(t) = \\langle -\\cos(t) +1,t-\\sin(t),e^t-t-1 \\rangle$"
+ },
+ "apex-0417": {
+  "planted": false,
+  "printed": "$(y-2)^2-\\frac{x^2}{10}=1$"
+ },
+ "discrete-0017": {
+  "planted": true,
+  "printed": "$a_n = 3\\cdot 4^{n-1} + 1$."
+ },
+ "discrete-0008": {
+  "planted": false,
+  "printed": "C(18,4) - (C(5,1)*C(11,4) - C(5,2)*C(4,4))"
+ },
+ "discrete-0015": {
+  "planted": true,
+  "printed": "$\\dfrac{x}{(1-x)(1-x-x^2)}$."
+ },
+ "discrete-0000": {
+  "planted": false,
+  "printed": "$P(15)$ is true, since $17 \\cdot 15 + 1 = 256$ is even."
+ }
+}
