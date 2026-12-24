@@ -9,6 +9,7 @@ Tree nodes:
   ("add"|"sub"|"mul"|"div"|"pow", a, b)  ("call", name, [args])
   ("tuple"|"set"|"list", [items])  ("rel", op, a, b)  ("and"|"or"|"union", [items])
   ("interval", lo, hi, lo_closed, hi_closed)  ("integral", f, var, lo, hi)
+  ("call", "subs", [f, var, a]) is f with var replaced by a, written f.subs(var, a)
 """
 import ast
 import keyword
@@ -34,7 +35,8 @@ FUNCS = {n: (1, 1) for n in (
     "asinh acosh atanh acoth asech acsch exp ln sqrt cbrt Abs factorial floor ceiling erf det norm").split()}
 FUNCS.update({"log": (1, 2), "root": (2, 2), "binomial": (2, 2), "atan2": (2, 2), "Min": (1, 8), "Max": (1, 8),
               "integrate": (2, 4), "diff": (2, 4), "limit": (3, 4), "Sum": (2, 2), "Product": (2, 2),
-              "solve": (2, 2), "cross": (2, 2), "dot": (2, 2)})
+              "solve": (2, 2), "cross": (2, 2), "dot": (2, 2), "gcd": (2, 2), "lcm": (2, 2)})
+SAME_VALUE = {"factor", "expand", "simplify", "together", "cancel", "apart", "Integer", "N"}  # these only change how it looks
 ALIASES = {"arcsin": "asin", "arccos": "acos", "arctan": "atan", "arccot": "acot", "arcsec": "asec", "arccsc": "acsc",
            "arcsinh": "asinh", "arccosh": "acosh", "arctanh": "atanh", "abs": "Abs", "ceil": "ceiling",
            "summation": "Sum", "product": "Product", "Integral": "integrate", "Derivative": "diff", "Limit": "limit",
@@ -128,9 +130,23 @@ def _conv(n, src, depth):
             left = r
         return items[0] if len(items) == 1 else ("and", items)
     if isinstance(n, ast.Call):
+        if isinstance(n.func, ast.Attribute) and not n.keywords:
+            # only two written forms, both read by us: f.subs(x, 2) and f.doit()
+            if n.func.attr == "subs" and len(n.args) == 2 and isinstance(n.args[0], ast.Name):
+                f, v, at = go(n.func.value), go(n.args[0]), go(n.args[1])
+                if v[0] != "sym":
+                    raise Unsupported("variable")
+                return ("call", "subs", [f, v, at])
+            if n.func.attr in ("doit", "simplify", "evalf") and not n.args:
+                return go(n.func.value)
+            raise Unsupported("call")
         if not isinstance(n.func, ast.Name) or n.keywords:
             raise Unsupported("call")
         name = n.func.id
+        if name in SAME_VALUE and len(n.args) == 1:
+            return go(n.args[0])
+        if name == "Rational" and len(n.args) == 2:
+            return ("div", go(n.args[0]), go(n.args[1]))
         if name == "Eq" and len(n.args) == 2:
             return ("rel", "=", go(n.args[0]), go(n.args[1]))
         if name == "Interval" and 2 <= len(n.args) <= 4:
@@ -226,8 +242,10 @@ def symbols_in(tree):
             for a in n[2][1:]:
                 if a[0] == "tuple" and len(a[1]) == 3 and a[1][0][0] == "sym":
                     bound.add(a[1][0][1])
-        if n[0] == "call" and n[1] in ("limit", "solve") and n[2][1][0] == "sym":
+        if n[0] == "call" and n[1] in ("limit", "solve", "subs") and n[2][1][0] == "sym":
             bound.add(n[2][1][1])
+        if n[0] == "call" and n[1] == "solve" and n[2][1][0] in ("tuple", "list"):
+            bound |= {a[1] for a in n[2][1][1] if a[0] == "sym"}
     return names - bound
 
 
@@ -317,6 +335,32 @@ def build(tree):
             raise Unsupported("range")
         return (var(a[1][0]), go(a[1][1]), go(a[1][2]))
 
+    def system(eqs, names):
+        """Several equations at once. A tuple in the order of the names, or a tuple of those."""
+        if eqs[0] not in ("tuple", "list") or not 2 <= len(eqs[1]) <= 4 or not 2 <= len(names[1]) <= 4:
+            raise Unsupported("system")
+        if any(e[0] != "rel" or e[1] != "=" for e in eqs[1]):
+            raise Unsupported("system")
+        vs = [var(n) for n in names[1]]
+        found = sp.solve([go(e[2]) - go(e[3]) for e in eqs[1]], vs, dict=True)
+        if any(set(f) != set(vs) or any(x.free_symbols & set(vs) for x in f.values()) for f in found):
+            raise Unsupported("system")
+        return sp.Tuple(*[sp.Tuple(*[f[v] for v in vs]) for f in found])
+
+    def inequality(e, v):
+        """3*x + 2 > 5, or both halves of -3 < 2*x + 1 <= 5, as a set of numbers."""
+        if e[0] == "and":
+            return sp.Intersection(*[inequality(x, v) for x in e[1]])
+        if e[0] != "rel" or e[1] not in ("<", "<=", ">", ">="):
+            raise Unsupported("inequality")
+        a, b = go(e[2]), go(e[3])
+        r = {"<": sp.Lt, "<=": sp.Le, ">": sp.Gt, ">=": sp.Ge}[e[1]](a, b)
+        if (a - b).free_symbols != {v}:
+            raise Unsupported("inequality")
+        if r in (sp.true, sp.false):
+            return sp.S.Reals if r == sp.true else sp.S.EmptySet
+        return sp.solve_univariate_inequality(r, v, relational=False)
+
     def call(name, args):
         if name == "integrate":
             f = go(args[0])
@@ -339,12 +383,25 @@ def build(tree):
             return sp.Limit(go(args[0]), var(args[1]), to, dir=d)
         if name in ("Sum", "Product"):
             return getattr(sp, name)(go(args[0]), rng(args[1]))
+        if name == "subs":
+            f, v, at = go(args[0]), var(args[1]), go(args[2])
+            if isinstance(at, sp.Tuple) or not at.is_finite:
+                raise Unsupported("value")
+            return vec1(f, lambda x: x.doit().subs(v, at))
+        if name == "solve" and args[1][0] in ("tuple", "list"):
+            return system(args[0], args[1])
         if name == "solve":
             v = var(args[1])
             e = args[0]
+            if e[0] == "and" or (e[0] == "rel" and e[1] != "="):
+                return inequality(e, v)
             e = go(e[2]) - go(e[3]) if e[0] == "rel" and e[1] == "=" else go(e)
             return sp.Tuple(*sp.solve(e, v))
         vals = [go(a) for a in args]
+        if name in ("gcd", "lcm"):
+            if any(isinstance(v, sp.Tuple) or not v.is_Integer for v in vals):
+                raise Unsupported("whole numbers")
+            return getattr(sp, name)(*vals)
         if name in ("cross", "dot"):
             a, b = vals
             if not (isinstance(a, sp.Tuple) and isinstance(b, sp.Tuple) and len(a) == len(b)):
@@ -414,12 +471,20 @@ def to_source(t):
         return "(" + ", ".join(map(s, t[1])) + ("," if len(t[1]) == 1 else "") + ")"
     if k == "rel" and t[1] == "=":
         return f"Eq({s(t[2])}, {s(t[3])})"
+    if k == "rel" and t[1] in ("<", "<=", ">", ">="):
+        return f"{s(t[2])} {t[1]} {s(t[3])}"
     if k == "integral":
         return f"integrate({s(t[1])}, ({_safe(t[2])}, {s(t[3])}, {s(t[4])}))"
     if k == "dir":
         return f"'{t[1]}'"
     if k == "call":
+        if t[1] == "solve" and t[2][0][0] in ("rel", "and") and t[2][0][1] != "=":
+            halves = t[2][0][1] if t[2][0][0] == "and" else [t[2][0]]
+            sets = [f"solve_univariate_inequality({s(h)}, {s(t[2][1])}, relational=False)" for h in halves]
+            return sets[0] + "".join(f".intersect({x})" for x in sets[1:])
         name, args = t[1], [s(a) for a in t[2]]
+        if name == "subs":
+            return f"({args[0]}).subs({args[1]}, {args[2]})"
         if name == "limit" and len(args) == 3 and t[2][2] not in (("const", "oo"), ("neg", ("const", "oo"))):
             args.append("'+-'")
         if name == "cross":

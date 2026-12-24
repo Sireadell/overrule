@@ -1,0 +1,15 @@
+{
+ "dataset_id": "ae4dbd34-916d-48a5-8af0-5e88dd9e99af",
+ "run_id": "dataset-14804830-edd2-4ccb-90a2-6c4e66659144-1798149819675",
+ "rows": 1408,
+ "estimated_credits": 15.0,
+ "estimated_minutes": 28.0,
+ "status": "succeeded",
+ "quality_score_before": 4.0,
+ "quality_score_after": 7.8,
+ "rewritten_verdicts_checked_by_program": {
+  "same": 1361,
+  "not_readable_by_the_check": 46,
+  "flagged_then_read_and_found_same": 1
+ }
+}

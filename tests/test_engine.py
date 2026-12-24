@@ -399,3 +399,150 @@ def test_scientific_notation_stays_one_number(text):
 def test_unclear_powers_are_not_guessed(text):
     with pytest.raises(mathlang.Unsupported):
         mathlang.parse(text)
+
+
+# ---------- version 4: more setups the calculator can run ----------
+
+@pytest.mark.parametrize("text, want", [
+    ("diff(x**3, x).subs(x, 2)", "12"), ("gcd(12, 18)", "6"), ("lcm(4, 6)", "12"), ("Rational(1, 2) + 1", "3/2"),
+    ("simplify(2 + 3)", "5"), ("factor(x**2 - 4)", "(x-2)*(x+2)"),
+    ("solve((Eq(x + y, 3), Eq(x - y, 1)), (x, y))", "(2, 1)"), ("solve(3*x + 2 > 5, x)", "Interval(1, oo, True, True)"),
+])
+def test_new_calculations(text, want):
+    got = worker.ask({"op": "calc", "text": text}, 15)
+    part = {"name": "", "unit": "", "latex": ""}
+    assert worker.ask({"op": "ours", "a": [{**part, "value": got["result"]}], "b": [{**part, "value": want}]}, 10) == "equal"
+    assert worker.ask({"op": "ours", "a": [{**part, "value": got["result"]}], "b": [{**part, "value": "77"}]}, 10) != "equal"
+
+
+@pytest.mark.parametrize("text", ["x.__class__", "x.subs", "(2).subs(2, 3).__class__", "x.diff(x)", "open('a').subs(x, 1)", "solve(__import__('os'), x)",
+                                  "x.evalf.subs(x, 1)", "x.subs(x, 1, 2, 3)"])
+def test_new_calculations_stay_on_the_list(text):
+    assert worker.ask({"op": "calc", "text": text}, 10) is None
+
+
+def test_percent_and_degrees_can_be_proved():
+    assert engine.prove(sol("84", "21/25", "%"))[0] == "pass"
+    assert engine.prove(sol("30", "asin(1/2)", "degrees"))[0] == "pass"
+    assert engine.prove(sol("85", "21/25", "%"))[0] == "fail"
+    assert engine.prove(sol("84", "21/25", "cm"))[0] == "fail"
+
+
+def test_third_solver_is_asked_when_the_book_differs_without_proof(monkeypatch):
+    asked = fake(monkeypatch, sol("6", "2*3"), sol("6"), sol("6", "3*2"))
+    assert engine.check("Q", "9")["verdict"] == "book_wrong" and len(asked) == 3
+    for third in (sol("6"), sol("9", "3*3"), sol("6", "3*2", confident=False), sol("6", "3*3"), SolverError("down")):
+        fake(monkeypatch, sol("6", "2*3"), sol("6"), third)
+        assert engine.check("Q", "9")["verdict"] == "cant_tell"
+
+
+def test_third_solver_is_not_asked_when_nothing_is_open(monkeypatch):
+    asked = fake(monkeypatch, sol("6", "2*3"), sol("6", "3*2"))
+    assert engine.check("Q", "9")["verdict"] == "book_wrong" and engine.check("Q", "6")["verdict"] == "all_agree"
+    assert len(asked) == 4
+
+
+def test_a_failed_calculation_never_blames_a_correct_book_or_a_student_it_supports(monkeypatch):
+    fake(monkeypatch, sol("6", "2*3"), sol("6", "3+4"))
+    assert engine.check("Q", "6")["verdict"] == "all_agree"
+    assert engine.check("Q", "6", "8")["verdict"] == "student_wrong"
+    assert engine.check("Q", "6", "7")["verdict"] == "cant_tell"
+    assert engine.check("Q", "9")["verdict"] == "cant_tell"
+
+
+# ---------- version 4: the first wrong step ----------
+
+@pytest.mark.parametrize("question, value, work, want", [
+    ("Solve $3x + 7 = 25$.", "6", "3x+7=25\n3x=32\nx=32/3", "3x=32"),
+    ("Solve $3x + 7 = 25$.", "6", "3x+7=25\n3x=18\nx=9", "x=9"),
+    ("", "273", "3 x 7 = 21\n21 x 26 = 546\n= 546/2 = 270", "546/2 = 270"),
+    ("Solve $x^2-5x+6=0$", "{2, 3}", "x^2 - 5x + 6 = 0\n(x-2)(x-3)=0\nx=2", None),  # no line is wrong, one answer is missing
+    ("Solve $3x + 7 = 25$.", "6", "x = 9", None),  # only an answer, so there is no step to point at
+    ("A shirt costs $40.", "34", "the discount is 6 dollars of 40 so 15% = 6\n40-6=36", None),  # a line we cannot read comes first
+    ("", "20/3", "10/3 = 3.33\n3.33*2 = 6.66", None),  # rounding is not a mistake
+    ("", "3", "__import__('os') = 3\n1=2", None),
+])
+def test_first_wrong_step_is_checked_or_left_out(question, value, work, want):
+    parts = [{"name": "x" if "x" in question else "", "value": value, "unit": ""}]
+    assert worker.ask({"op": "step", "text": work, "parts": parts, "question": question}, 10) == want
+
+
+def test_working_sent_from_the_web(web, monkeypatch):
+    fake(monkeypatch, sol("6", "solve(Eq(3*x + 7, 25), x)", name="x"), sol("6", "(25 - 7)/3", name="x"))
+    data = {"question": "Solve $3x + 7 = 25$.", "book_answer": "6", "student_work": "3x + 7 = 25\n3x = 32\nx = 32/3"}
+    for extra in ({}, {"student_answer": "32/3"}):
+        r = web[1].post("/api/check", json={**data, **extra}).json()
+        assert r["verdict"] == "student_wrong" and r["first_wrong_step"] == "3x = 32"
+    r = web[1].post("/api/check", json={**data, "student_work": "x" * 1501})
+    assert code(r) == (400, "bad_input")
+
+
+# ---------- version 4: used-up limits ----------
+
+@pytest.mark.parametrize("a, b, backup", [
+    (SolverError("busy"), SolverError("busy"), SolverError("busy")), (SolverError("busy"), SolverError("down"), SolverError("down")),
+    (SolverError("busy"), sol("6", "2*3"), SolverError("down")), (sol("6", "2*3"), SolverError("down"), SolverError("busy")),
+])
+def test_used_up_limits_say_so(web, monkeypatch, a, b, backup):
+    fake(monkeypatch, a, b, backup)
+    r = web[1].post("/api/check", json={"question": "Q", "book_answer": "9"})
+    assert code(r) == (429, "rate_limited") and "free AI limit is used up" in r.json()["error"]["message"]
+
+
+def test_used_up_limits_from_the_real_replies(web, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    monkeypatch.setattr(solvers, "post", lambda *a: (429, {"retry-after": "50000"}, {}))
+    started = time.monotonic()
+    assert code(web[1].post("/api/check", json={"question": "Q", "book_answer": "9"})) == (429, "rate_limited")
+    photo = {"photo": ("a.jpg", b"\xff\xd8\xff" + b"0" * 2000, "image/jpeg")}
+    assert code(web[1].post("/api/read", files=photo)) == (429, "rate_limited")
+    assert time.monotonic() - started < 10
+
+
+def test_one_used_up_solver_does_not_stop_a_verdict(monkeypatch):
+    fake(monkeypatch, SolverError("busy"), sol("6", "2*3"), backup=sol("6", "3*2"))
+    assert engine.check("Q", "9")["verdict"] == "book_wrong"
+
+
+# ---------- version 4: less waiting ----------
+
+def test_no_sleep_after_the_last_try(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    slept = []
+    monkeypatch.setattr(solvers.time, "sleep", slept.append)
+    monkeypatch.setattr(solvers, "post", lambda *a: (503, {}, {}))
+    with pytest.raises(SolverError):
+        solvers.solve(solvers.OSS, "q", "", time.monotonic() + 90)
+    assert slept == [1, 2, 4]
+
+
+def test_backup_starts_when_a_solver_is_told_to_wait(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+
+    def post(url, headers, body, timeout):
+        return (429, {"retry-after": "5"}, {}) if "google" in url else groq(json.dumps(REPLY))
+    monkeypatch.setattr(solvers, "post", post)
+    t = time.monotonic()
+    got = solvers.solve_pair("q", "", t + 40)
+    assert [m for m, s, _ in got if s] == [solvers.QWEN, solvers.OSS] and time.monotonic() - t < 3
+
+
+def test_third_solver_reuses_a_reply_already_on_its_way(monkeypatch):
+    asked = []
+
+    def solve(model, *a):
+        asked.append(model)
+        if model == solvers.GEMINI:
+            time.sleep(2.5)
+        return sol(model)
+    monkeypatch.setattr(solvers, "solve", solve)
+    end = time.monotonic() + 20
+    pair = solvers.solve_pair("q", "", end, late_after=.1)
+    third = solvers.solve_third([m for m, _, _ in pair], "q", "", end, pair) if len(asked) == 3 else None
+    assert third and third[1] and sorted(asked) == sorted([solvers.GEMINI, solvers.OSS, solvers.QWEN])
+
+
+def test_version_goes_up_with_the_checker():
+    assert solvers.VERSION == "4"

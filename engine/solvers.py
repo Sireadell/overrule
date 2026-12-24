@@ -11,7 +11,7 @@ import time
 import httpx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = "3"
+VERSION = "4"
 try:
     from dotenv import load_dotenv
     load_dotenv(os.path.join(ROOT, ".env"))
@@ -53,11 +53,14 @@ Use one entry in parts for each value asked for. If one question has several sol
 
 "calculation" is run by a calculator that knows nothing about the question. It must be the setup built from the numbers and
 functions given in the question, not your result written again. Give it even when it is short.
+To factor, expand, simplify or rewrite an expression, the calculation is the expression from the question, copied as given.
 "calculation" and "value" use only this syntax:
  numbers, names, + - * / **, sqrt(x), exp(x), log(x) for natural log, log(x, 10), sin cos tan sec csc cot asin acos atan sinh cosh tanh,
  Abs(x), factorial(n), binomial(n, k), pi, E, oo. Angles are in radians: 30 degrees is 30*pi/180.
  diff(f, x) or diff(f, x, 2), integrate(f, x), integrate(f, (x, a, b)), integrate(f, (y, c, d), (x, a, b)) with the inner one first,
- limit(f, x, a) or limit(f, x, a, '+'), Sum(f, (n, 1, oo)), solve(Eq(left, right), x),
+ limit(f, x, a) or limit(f, x, a, '+'), Sum(f, (n, 1, oo)), solve(Eq(left, right), x), f.subs(x, a), gcd(a, b), lcm(a, b),
+ solve((Eq(l1, r1), Eq(l2, r2)), (x, y)) for a system, with one part and the value (a, b),
+ solve(3*x + 2 > 5, x) for an inequality, with an Interval as the value,
  (a, b, c) for a point or vector, cross(u, v), dot(u, v), norm(u), {a, b} for several solutions,
  Interval(a, b, left_open, right_open), Eq(left, right) when the answer is itself an equation.
  For a value at a point, write the numbers in place: the slope of x**2 at 3 is limit(((3+h)**2 - 3**2)/h, h, 0).
@@ -214,6 +217,7 @@ def post(url, headers, body, timeout):
     return r.status_code, dict(r.headers), data
 
 
+_calling = threading.local()  # lets a call say "I have to wait" to whoever started it
 _busy_until = {}  # models whose free limit is used up, so the backup can start at once
 
 
@@ -223,6 +227,9 @@ def _asked_wait(data):
         return max((float(d["retryDelay"].rstrip("s")) for d in data["error"]["details"] if "retryDelay" in d), default=0)
     except (KeyError, TypeError, ValueError, AttributeError):
         return 0
+
+
+TRIES = 4
 
 
 def call(model, system, user, clean, shape, deadline, image=None, mime=None):
@@ -240,8 +247,8 @@ def call(model, system, user, clean, shape, deadline, image=None, mime=None):
         headers = {"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]}
     if _busy_until.get(model, 0) > deadline:
         raise SolverError("busy")
-    wait, kind = 1.5, "down"
-    for attempt in range(4):
+    wait, kind = 1, "down"
+    for attempt in range(TRIES):
         left = deadline - time.monotonic()
         if left < 1:
             raise SolverError("late" if attempt == 0 else kind)
@@ -251,6 +258,9 @@ def call(model, system, user, clean, shape, deadline, image=None, mime=None):
             raise SolverError("late")
         except httpx.HTTPError:
             kind, status, head = "down", 0, {}
+        else:
+            if status not in (200, 429):
+                kind = "down"
         if status == 200:
             text = _reply_text(model, data)
             try:
@@ -273,8 +283,11 @@ def call(model, system, user, clean, shape, deadline, image=None, mime=None):
             wait = max(wait, asked, _asked_wait(data))
             if wait > 60:
                 _busy_until[model] = time.monotonic() + min(wait, 1800)
-        if wait > deadline - time.monotonic() - 3:
+        if attempt == TRIES - 1 or wait > deadline - time.monotonic() - 3:
             raise SolverError(kind)
+        waiting = getattr(_calling, "waiting", None)
+        if waiting:
+            waiting()
         time.sleep(wait)
         wait = min(wait * 2, 20)
     raise SolverError(kind)
@@ -289,9 +302,17 @@ def read(model, image, mime, deadline):
     return call(model, READ, "Copy the exercise in this photo.", clean_reading, READ_SHAPE, deadline, image, mime)
 
 
-def solve_third(used, question, context, deadline):
-    """Ask the model that has not answered yet. Same blind question as the other two."""
+def solve_third(used, question, context, deadline, race=None):
+    """Ask the model that has not answered yet. Same blind question as the other two.
+
+    If it was already asked while the first two were working, use that reply instead of asking again.
+    """
     model = next(m for m in (GEMINI, QWEN, OSS) if m not in used)
+    if race and model in race.asked:
+        with race.done:
+            while model not in race.box and time.monotonic() < deadline:
+                race.done.wait(min(1, max(.01, deadline - time.monotonic())))
+            return (model, *race.box.get(model, (None, "late")))
     try:
         return model, solve(model, question, context, deadline), None
     except SolverError as e:
@@ -300,16 +321,27 @@ def solve_third(used, question, context, deadline):
         return model, None, "down"
 
 
-def solve_pair(question, context, deadline, solve=None, late_after=55):
+class Race(list):
+    """The two solutions picked, plus the replies of everyone who was asked."""
+    asked, box, done = (), None, None
+
+
+def solve_pair(question, context, deadline, solve=None, late_after=12):
     """Two solutions from different model families: [(model, solution or None, problem or None)] for A and B.
 
-    Both start together. The backup starts when one of them fails, or when A is slow.
+    Both start together. The backup starts as soon as one of them fails or is told to wait, or when they are slow.
     """
     solve = solve or globals()["solve"]
     done, box = threading.Condition(), {}
     started = time.monotonic()
 
+    def waiting():
+        with done:
+            held.append(1)
+            done.notify_all()
+
     def run(m):
+        _calling.waiting = waiting
         try:
             r = (solve(m, question, context, deadline), None)
         except SolverError as e:
@@ -323,7 +355,7 @@ def solve_pair(question, context, deadline, solve=None, late_after=55):
     def go(m):
         threading.Thread(target=run, args=(m,), daemon=True).start()
 
-    mains, backup_on = [GEMINI, OSS], False
+    mains, backup_on, held = [GEMINI, OSS], False, []
     for m in mains:
         go(m)
     with done:
@@ -333,7 +365,7 @@ def solve_pair(question, context, deadline, solve=None, late_after=55):
             if len(good) >= 2 or now >= deadline:
                 break
             failed = any(m in box and not box[m][0] for m in mains)
-            if not backup_on and (failed or now - started > late_after):
+            if not backup_on and (failed or held or now - started > late_after):
                 backup_on = True
                 go(QWEN)
             if len(box) == 2 + backup_on and (backup_on or not failed):
@@ -341,4 +373,6 @@ def solve_pair(question, context, deadline, solve=None, late_after=55):
             done.wait(min(1, max(.01, deadline - now)))
         picked = (good + [m for m in mains if m not in good])[:2]
         picked.sort(key=lambda m: [GEMINI, QWEN, OSS].index(m) if m in good else 9)
-        return [(m, *box.get(m, (None, "late"))) for m in picked]
+        out = Race((m, *box.get(m, (None, "late"))) for m in picked)
+        out.asked, out.box, out.done = mains + [QWEN] * backup_on, box, done
+        return out

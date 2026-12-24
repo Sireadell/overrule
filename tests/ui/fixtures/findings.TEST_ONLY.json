@@ -26,7 +26,7 @@
    "proof": {
     "expression": "solve(x**2 - 5*x + 6, x)",
     "result": "[2, 3]",
-    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+    "python": "from sympy import *\nx = symbols('x', real=True)\nresult = solve(x**2 - 5*x + 6, x)\nprint(result)"
    },
    "status": "accepted",
    "report_url": "https://example.com/r/1"
@@ -42,7 +42,7 @@
    "proof": {
     "expression": "solve(x**2 - 5*x + 6, x)",
     "result": "[2, 3]",
-    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+    "python": "from sympy import *\nx = symbols('x', real=True)\nresult = solve(x**2 - 5*x + 6, x)\nprint(result)"
    },
    "status": "reported",
    "report_url": null
@@ -58,7 +58,7 @@
    "proof": {
     "expression": "solve(x**2 - 5*x + 6, x)",
     "result": "[2, 3]",
-    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+    "python": "from sympy import *\nx = symbols('x', real=True)\nresult = solve(x**2 - 5*x + 6, x)\nprint(result)"
    },
    "status": "found",
    "report_url": null

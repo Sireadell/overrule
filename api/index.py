@@ -109,6 +109,8 @@ async def run(f, *args):
         raise Problem("bad_input", str(e))
     except engine.TooSlow:
         raise Problem("timeout", "This one took too long. Please try again.")
+    except engine.UsedUp:
+        raise Problem("rate_limited", "Our free AI limit is used up for now, so we could not check this one. The saved examples still work. Please try again later.")
     except engine.Upstream:
         raise Problem("upstream", "We could not get an answer just now. Please try again in a minute.")
 
@@ -169,7 +171,8 @@ async def check(request: Request):
             raise ValueError
     except (ValueError, RecursionError):
         raise Problem("bad_input", "We could not read that request.")
-    return await run(engine.check, d.get("question"), d.get("book_answer"), d.get("student_answer"), d.get("context") or "")
+    return await run(engine.check, d.get("question"), d.get("book_answer"), d.get("student_answer"), d.get("context") or "",
+                     None, None, d.get("student_work"))
 
 
 # the hosting platform serves public/ itself, so this is only for running on your own machine

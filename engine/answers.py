@@ -21,7 +21,9 @@ WORDS = {"converges": "converges", "convergent": "converges", "converge": "conve
 FILLER = set("""the a an is are of to be answer answers final value values equal equals area volume length work total
  sum both each integral integrals line double has have it its so then therefore thus hence we get which for this that
  solution solutions result sale price cost distance time speed velocity surface gives given by with approx approximately
- about roughly around ans as in simplified form series sequence limit point center radius slope""".split())
+ about roughly around ans as in simplified form series sequence limit point center radius slope
+ will take takes was were there she he they his her their can after original perimeter height width mean median""".split())
+SCALE = re.compile(r"hundred|thousand|million|billion|dozen|\bpairs?\b|\btens?\b|\bhalf\b|\bk\b", re.I)
 UNITS = {}
 
 
@@ -48,6 +50,8 @@ _u("s sec second seconds", {"T": 1}, 1)
 _u("min minute minutes", {"T": 1}, 60)
 _u("h hr hrs hour hours", {"T": 1}, 3600)
 _u("day days", {"T": 1}, 86400)
+_u("week weeks wk wks", {"T": 1}, 604800)
+_u("month months", {"month": 1}, 1)  # not a fixed number of days, so never turned into them
 _u("year years yr", {"T": 1}, 31557600)
 _u("mph", {"L": 1, "T": -1}, .44704)
 _u("deg degree degrees", {"angle": 1}, 1)
@@ -111,6 +115,8 @@ def read(text, numeric_answer=False):
     s = re.sub(r"\\la(?![A-Za-z])", r"\\langle ", s)
     s = re.sub(r"\\ra(?![A-Za-z])", r"\\rangle ", s)
     s = re.sub(r"\\\(|\\\)|\\\[|\\\]", "$", s).replace("$$", "$")
+    # {x | x > 2} says the same as x > 2
+    s = re.sub(r"(?:\\left\s*)?\\\{\s*([A-Za-z])\s*(?:\\(?:mid|vert)(?![A-Za-z])|\\?(?:middle)?\||:)\s*(\1[^{}|]*|[^{}|]*\1[^{}|]*)(?:\\right\s*)?\\\}", r" \2 ", s)
     if s.count("$") % 2:  # a lone dollar sign is money
         s = re.sub(r"\$\s*([\d.,]*\d)", r"\1 dollar", s).replace("$", " ")
     elif re.fullmatch(r"\s*\$?\d[\d.,]*\s*(to|and|-)\s*\$\d[\d.,]*\s*", s):
@@ -294,11 +300,22 @@ def compare(text, parts, unique=True):
     try:
         mine = ours(parts)
         plain = all(p["tree"] is None or _const(p["tree"]) for p in mine)
-        theirs, notes = read(text, plain)
+        theirs, notes = read(_without_our_units(text, parts), plain)
     except (Unsupported, RecursionError):
         return U
     r = _match(theirs, mine)
     return U if r == D and not unique else r
+
+
+def _without_our_units(text, parts):
+    """"25 students" against 25 with the unit "students": the shared word says nothing new, so take it out."""
+    for p in parts:
+        unit = str(p.get("unit") or "").strip()
+        if not re.fullmatch(r"[A-Za-z]{3,20}", unit) or SCALE.search(unit) or read_unit(unit):
+            continue
+        stem = re.escape(re.sub(r"(?:es|s)$", "", unit, flags=re.I))
+        text = re.sub(r"(?<=\d)(\s*\$?\s*)" + stem + r"(?:es|s)?(?![A-Za-z])", r"\1", str(text), flags=re.I)
+    return text
 
 
 def compare_ours(a, b):
@@ -327,6 +344,9 @@ def _match(ks, os):
             ks = [_blank(tree=x) for x in t[0][1]]
     if len(ks) == 1 and "tree" in ks[0] and ks[0]["tree"] and ks[0]["tree"][0] == "tuple" and len(ks[0]["tree"][1]) == len(os) > 1:
         ks = [{**ks[0], "tree": t, "label": None} for t in ks[0]["tree"][1]]
+    if len(os) == 1 and all("tree" in k for k in ks) and os[0]["tree"] and os[0]["tree"][0] == "tuple" and len(os[0]["tree"][1]) == len(ks) > 1:
+        os = [{**os[0], "tree": t, "label": None} for t in os[0]["tree"][1]]
+        ks = [{**k, "label": None} for k in ks]
     if len(ks) == len(os) == 1:
         r = _pair(ks[0], os[0])
         if r == D and ks[0]["label"] and os[0]["label"] and ks[0]["label"] != os[0]["label"] \
@@ -414,7 +434,7 @@ def _any(rs):
 
 
 _SCALES = {"L": (1, .01, .001, 1000, .3048, .0254, .9144, 1609.344), "F": (1, 1000, 4.4482216), "M": (1, .001, .45359237),
-           "T": (1, 60, 3600, 86400, 604800, 31557600), "money": (1, .01)}
+           "T": (1, 60, 3600, 86400, 604800, 31557600), "money": (1, .01), "month": (1, 12)}
 
 
 def _rates(dim):
@@ -439,6 +459,8 @@ def _with_units(k, o, test):
     if ku and ou and ku[0] == ou[0]:
         return test(ku[1] / ou[1])
     r = test(1)
+    if r == D and not ou and SCALE.search(str(o.get("unit_text") or "")):
+        return U  # our "5 thousand dollars" and a printed 5000 may well be the same
     if ku and ou:
         return U  # different kinds of unit
     if ku or ou:
@@ -549,6 +571,10 @@ def _one(kt, ot, approx, f, klabel, olabel, own):
     kc, oc = {s for s in ks if CONSTANT.match(s)}, {s for s in os if CONSTANT.match(s)}
     if oc and "C" in oc:
         if not kc:
+            # the printed answer left out "+ C". Its slope can still be clearly wrong.
+            if ot[0] == "add" and ot[2][0] == "sym" and ot[2][1] in oc and not oc & symbols_in(ot[1]) and len(ks) == 1 and ks == os - oc:
+                whole = ("add", kt, ("sym", "C"))
+                return D if _families(("sub", ("sym", "y_"), whole), "C", ("sub", ("sym", "y_"), ot), oc.pop(), ks.pop(), "y_") == D else U
             return U
         rest = (ks - kc) | (os - oc)
         if len(oc) == 1 and len(kc) == 1 and len(rest) == 1 and kt[0] != "tuple":

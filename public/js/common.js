@@ -51,8 +51,32 @@ function words(s) {
   return (bare.match(/[A-Za-z]{3,}/g) || []).filter((w) => !FUNCS.test(w));
 }
 
+// Maths from a stranger's link could hide part of a question with white text, comments or overlaps.
+// There we typeset only commands that can't hide anything, and show the rest as typed.
+const HONEST = new Set(("frac dfrac tfrac sqrt left right middle text mathrm textbf textit mathbf mathit mathbb mathcal boldsymbol operatorname "
+  + "cdot times div pm mp ast star circ bullet le leq ge geq lt gt ne neq approx equiv sim simeq cong propto infty to gets mapsto rightarrow leftarrow Rightarrow Leftarrow leftrightarrow Leftrightarrow longrightarrow implies iff "
+  + "alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi pi rho sigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi Psi Omega "
+  + "sin cos tan sec csc cot arcsin arccos arctan sinh cosh tanh coth log ln exp lim max min sup inf det dim ker gcd deg arg mod bmod pmod "
+  + "int iint iiint oint sum prod partial nabla prime ell degree angle triangle parallel perp vec hat bar overline underline dot ddot overset underset overrightarrow "
+  + "cup cap in notin ni subset subseteq supset supseteq emptyset varnothing setminus forall exists neg lnot land lor wedge vee oplus otimes therefore because "
+  + "binom dbinom tbinom choose begin end quad qquad ldots cdots dots dotsc dotsb vdots ddots mid nmid vert Vert lvert rvert lVert rVert langle rangle lfloor rfloor lceil rceil lbrace rbrace "
+  + "big Big bigg Bigg bigl bigr Bigl Bigr biggl biggr Biggl Biggr displaystyle textstyle limits nolimits boxed").split(" "));
+let strict = false;
+export function strictMaths() { strict = true; }
+
+function hidesNothing(src) {
+  const s = src.replace(/\\\\(?!\s*\[)/g, " ");
+  return !/(^|[^\\])%/.test(s) && !/\\\\/.test(s) && !/(?:(?:\\[ ,;:!]|\\q?quad|~)\s*){4}/.test(s)
+    && [...s.matchAll(/\\([a-zA-Z]+)/g)].every((m) => HONEST.has(m[1])) && !/\\[^a-zA-Z ,;:!{}%#$&|]/.test(s);
+}
+
 function tex(src, display = false) {
   const span = h("span", { class: display ? "math math-block" : "math" });
+  if (strict && !hidesNothing(src)) {
+    span.className = "math-raw";
+    span.textContent = src;
+    return span;
+  }
   try {
     window.katex.render(src, span, { ...KATEX, displayMode: display });
   } catch {
@@ -71,7 +95,15 @@ function named(src) {
 
 // The same text for a note someone will paste into an email: no dollar signs or escaped braces.
 export function plain(raw) {
-  return String(raw ?? "").replace(/\$\$?((?!\s)[^$\n]*?[^\s$])\$\$?(?!\d)/g, "$1").replace(/\\([{}%#])/g, "$1");
+  let s = String(raw ?? "").replace(/\$\$?((?!\s)[^$\n]*?[^\s$])\$\$?(?!\d)/g, "$1");
+  s = s.replace(/\\(?:text|mathrm|operatorname)\s*\{([^{}]*)\}/g, "$1").replace(/\\(?:left|right)(?![a-zA-Z])/g, "").replace(/\\(?:[ ,;:]|q?quad(?![a-zA-Z]))/g, " ");
+  const wrap = (x) => (/^(?:[\w.]+|\\[a-zA-Z]+)$/.test(x.trim()) ? x.trim() : `(${x.trim()})`);
+  for (let i = 0, was = ""; i < 20 && was !== s; i++) {
+    was = s;
+    s = s.replace(/\\sqrt\s*\{([^{}]*)\}/g, "sqrt($1)").replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (_, a, b) => `${wrap(a)}/${wrap(b)}`);
+  }
+  const signs = { cdot: "*", times: "\u00d7", div: "\u00f7", pi: "pi", pm: "\u00b1", le: "\u2264", leq: "\u2264", ge: "\u2265", geq: "\u2265", ne: "\u2260", neq: "\u2260", infty: "infinity" };
+  return s.replace(/\\([a-zA-Z]+)/g, (m, n) => (Object.hasOwn(signs, n) ? signs[n] : m)).replace(/\\([{}%#])/g, "$1").replace(/ {2,}/g, " ");
 }
 
 function looseMath(s) {
@@ -130,6 +162,16 @@ export function answer(raw) {
   return span;
 }
 
+const rows = (s) => str(s).split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+
+// The checker takes the last line of the working as the answer when none was typed.
+export const studentSaid = (input) => str(input.student_answer) || rows(input.student_work).at(-1) || "";
+
+export function workLines(raw) {
+  const found = rows(raw);
+  return found.length ? h("ol", { class: "steps" }, found.map((s) => h("li", {}, prose(s)))) : null;
+}
+
 /* ---------- the marker's pen ---------- */
 
 const PEN = {
@@ -152,6 +194,12 @@ export function mark(kind) {
     svg.append(p);
   }
   return svg;
+}
+
+// What went wrong, and a way to the saved examples when the checker can't answer.
+export function alertBox(err, examples) {
+  return h("div", { class: "alert", role: "alert", tabindex: "-1" }, h("b", {}, err.title), h("p", {}, err.help),
+    ["rate_limited", "upstream", "timeout", "missing", "offline"].includes(err.code) && h("a", { href: examples }, "Open a saved example instead"));
 }
 
 /* ---------- copy and proof ---------- */

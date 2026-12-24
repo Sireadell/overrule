@@ -1,4 +1,5 @@
 """Overrule's checker. Two blind solvers, a calculator that proves the answer, and a careful verdict."""
+import json
 import re
 import threading
 import time
@@ -8,7 +9,7 @@ from . import solvers, worker
 from .solvers import SolverError
 
 BUDGET = float(os.environ.get("OVERRULE_BUDGET", "100"))
-MAX_QUESTION, MAX_ANSWER, MAX_CONTEXT = 4000, 1500, 4000
+MAX_QUESTION, MAX_ANSWER, MAX_CONTEXT, MAX_WORK = 4000, 1500, 4000, 1500
 
 
 class BadInput(ValueError):
@@ -17,6 +18,10 @@ class BadInput(ValueError):
 
 class Upstream(RuntimeError):
     pass
+
+
+class UsedUp(Upstream):
+    """The free AI limit is used up for now."""
 
 
 class TooSlow(RuntimeError):
@@ -60,6 +65,24 @@ def shown_answer(parts):
     return r",\quad ".join(out)
 
 
+def _remember(ask):
+    """The same calculator job is asked again when a third solver joins. Keep the reply."""
+    kept = {}
+
+    def again(job, seconds=8, default=None):
+        k = json.dumps(job, sort_keys=True)
+        if k not in kept:
+            kept[k] = ask(job, seconds, default)
+        return kept[k]
+    return again
+
+
+def _in_unit(p):
+    """A calculation often gives 21/25 when the answer is 84 percent, or radians when it is in degrees."""
+    unit = p["unit"].strip().strip("$\\{}^ ").lower()
+    return "*100" if unit in ("%", "percent") else "*180/pi" if unit in ("degree", "degrees", "deg", "circ", "\u00b0") else ""
+
+
 def prove(solution, ask=None):
     """Run a solver's calculation for every part. Returns (state, results).
 
@@ -73,11 +96,16 @@ def prove(solution, ask=None):
         got = None
         if p["calculation"]:
             got = ask({"op": "calc", "text": p["calculation"]}, 7) or ask({"op": "calc", "text": p["calculation"], "numbers_only": True}, 6)
-        results.append(got)
         if not got:
+            results.append(None)
             state = "fail" if state == "fail" else "none"
             continue
         same = ask({"op": "ours", "a": [{**p, "value": got["result"]}], "b": [p]}, 8, "unknown")
+        if same == "different" and _in_unit(p):
+            turned = ask({"op": "calc", "text": f"({p['calculation']}){_in_unit(p)}"}, 7)
+            if turned and ask({"op": "ours", "a": [{**p, "value": turned["result"]}], "b": [p]}, 8, "unknown") == "equal":
+                got, same = turned, "equal"
+        results.append(got)
         if same == "different":
             state = "fail"
         elif same != "equal" or ask({"op": "restated", "calc": p["calculation"], "value": p["value"]}, 5, True):
@@ -144,9 +172,19 @@ def judge(solved, book, student, ask=None):
         out["proof"] = "fail"
     elif states == {"pass"}:
         out["proof"] = "pass" if ask({"op": "ours", "a": exact[0], "b": exact[1]}, 10, "unknown") == "equal" else "fail"
-    if out["proof"] == "fail":
+    if out["proof"] == "fail" and not (out["book"] == "equal" and not _calculator_sides_with(student, solved, proofs, unique, against)):
         out["why"] = "calc_disagrees"
     return out
+
+
+def _calculator_sides_with(student, solved, proofs, unique, against):
+    """Did a calculation that contradicts its own solver come out as the student's answer? Then it may be the one that is right."""
+    if not student:
+        return False
+    for (_, s, _), (state, got) in zip(solved, proofs):
+        if state == "fail" and (None in got or against(student, [{**p, "value": r["result"]} for p, r in zip(s["parts"], got)], unique) != "different"):
+            return True
+    return False
 
 
 def decide(j):
@@ -163,8 +201,15 @@ def decide(j):
     return "cant_tell"
 
 
+def needs_third(j):
+    """A third solver can help when the first two disagree, or when they contradict the book without a full proof."""
+    if j["why"] in ("disagree", "unsure", "calc_disagrees"):
+        return True
+    return not j["why"] and j["book"] == "different" and j["proof"] != "pass"
+
+
 def tie_break(solved, first, book, student, third, ask=None):
-    """Two solvers disagreed and a third has now replied. Returns the judgment to report, over all three.
+    """The first two did not settle it and a third has now replied. Returns the judgment to report, over all three.
 
     The third solver's vote only counts with a full proof: it must agree with one of the first two, and both
     of their calculations must pass. The book is never blamed when the outvoted solver had the book's answer.
@@ -234,7 +279,7 @@ def _side(pair, student):
     return "both" if b and s else "book" if b else "student" if s else "neither"
 
 
-def report(solved, j, student, started):
+def report(solved, j, student, started, work=None, question=""):
     verdict = decide(j)
     checks = []
     for i, (model, s, _) in enumerate(solved):
@@ -253,7 +298,9 @@ def report(solved, j, student, started):
                    "agrees_with": _side((j["book"], j["student"]), student) if proof else None})
     wrong = None
     if student and verdict in ("student_wrong", "both_wrong"):
-        wrong = worker.ask({"op": "step", "text": student}, 6)
+        mine = j["calc"][0]
+        mine = [{**p, "value": r["result"]} for p, r in zip(j["parts"], mine[1])] if mine and mine[0] == "pass" and not j.get("voters") else j["parts"]
+        wrong = worker.ask({"op": "step", "text": work or student, "parts": mine, "question": question}, 6)
     return {"verdict": verdict, "headline": HEAD[verdict], "reason": _reason(verdict, j, student),
             "our_answer": shown_answer(j["parts"]) if j["parts"] and j["agree"] else None, "checks": checks,
             "comparisons": {"book": j["book"], "student": j["student"]}, "proof": proof, "first_wrong_step": wrong,
@@ -261,8 +308,11 @@ def report(solved, j, student, started):
 
 
 def check(question: str, book_answer: str, student_answer: str | None = None, context: str = "",
-          image: bytes | None = None, mime: str | None = None) -> dict:
-    """Who is wrong? See CONTRACT.md for the shape of the reply."""
+          image: bytes | None = None, mime: str | None = None, student_work: str | None = None) -> dict:
+    """Who is wrong? See CONTRACT.md for the shape of the reply.
+
+    student_work is the student's own lines, if they typed them. It is only used to look for the first wrong step.
+    """
     started = time.monotonic()
     deadline = started + BUDGET
     if image and not (question or "").strip():
@@ -274,6 +324,8 @@ def check(question: str, book_answer: str, student_answer: str | None = None, co
     question = _clean(question, MAX_QUESTION, "question")
     book = _clean(book_answer, MAX_ANSWER, "book's answer")
     student = _clean(student_answer, MAX_ANSWER, "\"your answer\" box") or None
+    work = _clean(student_work, MAX_WORK, "working") or None
+    student = student or work  # no separate answer: the last line of the working is the answer
     context = _clean(context, MAX_CONTEXT, "extra information")
     if not question:
         raise BadInput("Please add the question.")
@@ -287,16 +339,21 @@ def check(question: str, book_answer: str, student_answer: str | None = None, co
     threading.Thread(target=worker.ask, args=({"op": "ping"}, 40), daemon=True).start()
     # leave time for the calculator after the solvers
     solved = solvers.solve_pair(question, context, deadline - 15)
+    box = getattr(solved, "box", None) or {}
+    busy = any(k == "busy" for k in [k for _, _, k in solved] + [r[1] for r in list(box.values())])
     if not any(s for _, s, _ in solved):
         if all(k == "late" for _, _, k in solved):
             raise TooSlow("solvers")
-        raise Upstream("solvers")
-    j = judge(solved, book, student)
-    if j["why"] == "disagree" and deadline - 15 - time.monotonic() > 8:
-        third = solvers.solve_third([m for m, _, _ in solved], question, context, deadline - 15)
-        j = tie_break(solved, j, book, student, third)
-        solved = solved + [third]
-    return report(solved, j, student, started)
+        raise (UsedUp if busy else Upstream)("solvers")
+    ask = _remember(worker.ask)
+    j = judge(solved, book, student, ask)
+    if j["why"] == "one_solver" and busy:
+        raise UsedUp("solvers")  # the limit is why we cannot tell, so say that and not "can't tell"
+    if needs_third(j) and deadline - 15 - time.monotonic() > 8:
+        third = solvers.solve_third([m for m, _, _ in solved], question, context, deadline - 15, getattr(solved, "asked", None) and solved)
+        j = tie_break(solved, j, book, student, third, ask)
+        solved = list(solved) + [third]
+    return report(solved, j, student, started, work, question)
 
 
 def read_photo(image: bytes, mime: str) -> dict:
@@ -310,4 +367,4 @@ def read_photo(image: bytes, mime: str) -> dict:
             return solvers.read(model, image, mime, min(end, time.monotonic() + seconds))
         except SolverError as e:
             kinds.append(e.kind)
-    raise TooSlow("photo") if set(kinds) == {"late"} else Upstream("photo")
+    raise TooSlow("photo") if set(kinds) == {"late"} else UsedUp("photo") if "busy" in kinds else Upstream("photo")

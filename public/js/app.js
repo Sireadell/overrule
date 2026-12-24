@@ -1,12 +1,12 @@
-import { h, str, list, getJSON, prose, answer, mark, plural, count } from "./common.js";
+import { h, str, list, getJSON, prose, answer, mark, plural, count, alertBox, workLines } from "./common.js";
 import { preparePhoto, size } from "./photo.js";
 import { send } from "./api.js";
 import { renderResult } from "./result.js";
 
 const $ = (id) => document.getElementById(id);
 const VIEWS = ["home", "work", "confirm", "result"];
-const FIELDS = ["question", "context", "book_answer", "student_answer"];
-const blank = () => ({ question: "", context: "", book_answer: "", student_answer: "" });
+const FIELDS = ["question", "context", "book_answer", "student_answer", "student_work"];
+const blank = () => ({ question: "", context: "", book_answer: "", student_answer: "", student_work: "" });
 
 const state = { input: blank(), photos: [], unreadable: [], result: null, sample: null, error: null, fromPhoto: false };
 let samples = [];
@@ -30,6 +30,7 @@ function route() {
   }
   if (name === "confirm" && (state.input.question || state.fromPhoto || state.photos.length)) return showConfirm(false);
   if (name === "type") return showConfirm(false);
+  if (name === "examples") { show("home", { push: false }); return document.querySelector(".samples").scrollIntoView(); }
   if (name === "result" && state.result) return showResult(false);
   show("home", { push: false });
 }
@@ -118,6 +119,7 @@ const LABELS = {
   context: ["Anything else it needs", "Earlier parts, given values, what a diagram shows. Leave it empty if there's nothing.", false],
   book_answer: ["The book's answer", "Exactly as printed.", true],
   student_answer: ["Your answer", "Leave it empty to check only the book.", false],
+  student_work: ["Your working", "One step on each line. If your answer is wrong, we look for the first line that slips.", false],
 };
 
 function showConfirm(push = true) {
@@ -125,14 +127,14 @@ function showConfirm(push = true) {
   const inputs = {};
   const field = (f) => {
     const [label, hint, need] = LABELS[f];
-    const el = h("textarea", { id: `f-${f}`, rows: f === "question" ? "4" : f === "context" ? "2" : "1", "aria-describedby": `h-${f} e-${f}`, maxlength: "4000", spellcheck: "false", "aria-required": need ? "true" : null });
+    const el = h("textarea", { id: `f-${f}`, rows: f === "question" ? "4" : f === "context" ? "2" : f === "student_work" ? "3" : "1", "aria-describedby": `h-${f} e-${f}`, maxlength: f === "student_work" ? "1500" : "4000", spellcheck: "false", "aria-required": need ? "true" : null });
     el.value = state.input[f];
     inputs[f] = el;
     const preview = h("div", { class: "preview" });
     const paint = () => {
       const v = str(el.value);
       preview.replaceChildren();
-      if (/[\\^_$]/.test(v)) preview.append(h("span", { class: "preview-label" }, "Reads as "), f === "question" || f === "context" ? prose(v) : answer(v));
+      if (/[\\^_$]/.test(v)) preview.append(h("span", { class: "preview-label" }, "Reads as "), f === "student_work" ? workLines(v) : f === "question" || f === "context" ? prose(v) : answer(v));
     };
     el.addEventListener("input", () => { state.input[f] = el.value; $(`e-${f}`).textContent = ""; el.removeAttribute("aria-invalid"); paint(); });
     paint();
@@ -166,8 +168,7 @@ function showConfirm(push = true) {
   });
   root.replaceChildren(h("div", { class: photo ? "wrap confirm with-photo" : "wrap confirm" },
     h("div", { class: "confirm-head" }, head, h("p", { class: "section-note" }, photo ? "Handwriting trips us up sometimes. Fix anything that's off before we check it." : "We need the question and the book's answer. Add yours to see which of you is right.")),
-    err && h("div", { class: "alert", role: "alert" }, h("b", {}, err.title), h("p", {}, err.help),
-      ["rate_limited", "upstream", "timeout", "missing", "offline"].includes(err.code) && h("a", { href: "index.html" }, "Open a saved example instead")),
+    err && alertBox(err, "#examples"),
     photo ? h("div", { class: "photos" }, state.photos.map((p) => h("figure", {},
       h("img", { src: p.url, alt: "Your photo of the page" }),
       state.photos.length === 1 && h("button", { type: "button", class: "btn btn-plain btn-small", onclick: () => readPhoto(p.file, { turns: (p.turns + 1) % 4, replace: p }) }, "Turn it and read again")))) : null,
@@ -186,6 +187,7 @@ async function runCheck() {
   try {
     const body = { question: input.question, book_answer: input.book_answer };
     if (input.student_answer) body.student_answer = input.student_answer;
+    if (input.student_work) body.student_work = input.student_work;
     if (input.context) body.context = input.context;
     const result = await send("api/check", JSON.stringify(body), { signal: w.signal, onSent: () => w.step(1, "Question sent") });
     Object.assign(state, { result, sample: null, shown: input });
@@ -264,5 +266,11 @@ Promise.allSettled([getJSON("data/samples.json"), getJSON("data/findings.json")]
   samples = s.status === "fulfilled" ? list(s.value).filter((x) => x && x.id && x.result && str(x.question)) : [];
   renderSamples();
   renderTeaser(f.status === "fulfilled" ? f.value : null);
+  try {
+    // A question sent over from a proof page to be edited.
+    const sent = JSON.parse(sessionStorage.getItem("overrule-edit") || "null");
+    sessionStorage.removeItem("overrule-edit");
+    if (sent && location.hash === "#type") for (const f of FIELDS) state.input[f] = str(sent[f]);
+  } catch { /* no storage, so the form opens empty */ }
   if (location.hash) route();
 });

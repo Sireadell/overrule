@@ -19,6 +19,20 @@ MEMORY = 1500 * 1024 * 1024
 
 # ---------- the work itself ----------
 
+def set_text(s):
+    """The answer to an inequality, written in the calculator language."""
+    import sympy as sp
+
+    from .mathlang import Unsupported
+    if isinstance(s, sp.Interval):
+        return f"Interval({s.start}, {s.end}, {bool(s.left_open)}, {bool(s.right_open)})"
+    if isinstance(s, sp.Union) and all(isinstance(x, sp.Interval) for x in s.args):
+        return "Union(" + ", ".join(set_text(x) for x in sorted(s.args, key=lambda x: float(x.start))) + ")"
+    if s == sp.S.Reals:
+        return "Interval(-oo, oo, True, True)"
+    raise Unsupported("set")
+
+
 def calculate(text, numbers_only=False):
     """Run one calculation written in the calculator language, exactly if possible."""
     import mpmath as mp
@@ -40,6 +54,10 @@ def calculate(text, numbers_only=False):
             raise mathlang.Unsupported("numbers only")
         r = mathlang.build(tree)
         r = r.doit() if hasattr(r, "doit") else sp.sympify(r)
+        if isinstance(r, sp.Set):
+            out = set_text(r)
+            mathlang.parse(out)
+            return {"result": out, "pretty": out, "expression": _expression(tree), "python": mathlang.to_script(tree), "exact": True}
         bad = (sp.Integral, sp.Limit, sp.Sum, sp.Product, sp.Derivative)
         if r.has(*bad) or r.has(sp.nan, sp.zoo) or r.has(sp.Piecewise):
             raise mathlang.Unsupported("no closed form")
@@ -55,7 +73,7 @@ def calculate(text, numbers_only=False):
             out = str(r)
         mathlang.parse(out)
     except (mathlang.Unsupported, NotImplementedError, TypeError, ValueError, AttributeError, ZeroDivisionError, RecursionError):
-        if any(c[1] in ("solve", "limit", "diff") for c in calls):
+        if any(c[1] in ("solve", "limit", "diff", "subs", "gcd", "lcm") for c in calls):
             raise mathlang.Unsupported("could not run")
         v = numeric.value(tree, {})
         exact = False
@@ -71,7 +89,12 @@ def calculate(text, numbers_only=False):
                 pretty = f"{out} (about {mp.nstr(mp.mpf(str(sp.N(r, 15))), 6)})"
         except Exception:
             pretty = out
-    return {"result": out, "pretty": pretty, "expression": re.sub(r"(?:Integer|Rational)\('?([\d.]+)'?\)", r"\1", mathlang.to_source(tree)), "python": mathlang.to_script(tree), "exact": exact}
+    return {"result": out, "pretty": pretty, "expression": _expression(tree), "python": mathlang.to_script(tree), "exact": exact}
+
+
+def _expression(tree):
+    from . import mathlang
+    return re.sub(r"(?:Integer|Rational)\('?([\d.]+)'?\)", r"\1", mathlang.to_source(tree))
 
 
 def is_restated(calc, value):
@@ -81,31 +104,6 @@ def is_restated(calc, value):
         return mathlang.parse(calc) == mathlang.parse(value)
     except mathlang.Unsupported:
         return True
-
-
-def first_bad_step(text):
-    """The first 'a = b' in the student's own lines where the two sides are clearly not equal."""
-    from . import answers, latex, mathlang
-    from .mathlang import Unsupported
-    for line in (text or "").replace("\\\\", "\n").split("\n"):
-        try:
-            parts, _ = answers.read(line, True)
-        except Unsupported:
-            continue
-        if len(parts) != 1 or parts[0]["loose"]:
-            continue
-        segs = parts[0]["segs"]
-        for a, b in zip(segs, segs[1:]):
-            try:
-                ta, tb = latex.readings(a), latex.readings(b)
-            except Unsupported:
-                continue
-            # only plain arithmetic: "3x + 7 = 25" is an equation to solve, not a slip
-            if any(mathlang.symbols_in(t) for t in ta + tb):
-                continue
-            if answers._any([answers._trees(tb, t, parts[0]["approx"], 1, None, None) for t in ta]) == answers.D:
-                return f"{a} = {b}"
-    return None
 
 
 def handle(job):
@@ -120,7 +118,8 @@ def handle(job):
     if op == "ours":
         return answers.compare_ours(job["a"], job["b"])
     if op == "step":
-        return first_bad_step(job["text"])
+        from . import steps
+        return steps.first_bad_step(job["text"], job.get("parts"), job.get("question", ""))
     if op == "sleep":  # used by the tests
         time.sleep(job["s"])
         return True

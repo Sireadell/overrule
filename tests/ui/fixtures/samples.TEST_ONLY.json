@@ -56,7 +56,7 @@
    "proof": {
     "expression": "solve(x**2 - 5*x + 6, x)",
     "result": "[2, 3]",
-    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+    "python": "from sympy import *\nx = symbols('x', real=True)\nresult = solve(x**2 - 5*x + 6, x)\nprint(result)"
    },
    "first_wrong_step": null,
    "ms": 5100
@@ -119,7 +119,7 @@
    "proof": {
     "expression": "solve(x**2 - 5*x + 6, x)",
     "result": "[2, 3]",
-    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+    "python": "from sympy import *\nx = symbols('x', real=True)\nresult = solve(x**2 - 5*x + 6, x)\nprint(result)"
    },
    "first_wrong_step": "You wrote $\\frac{d}{dx}\\sqrt{x}=\\frac{1}{\\sqrt{x}}$. The power $\\frac12$ comes down in front.",
    "ms": 5100
@@ -182,7 +182,7 @@
    "proof": {
     "expression": "solve(x**2 - 5*x + 6, x)",
     "result": "[2, 3]",
-    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+    "python": "from sympy import *\nx = symbols('x', real=True)\nresult = solve(x**2 - 5*x + 6, x)\nprint(result)"
    },
    "first_wrong_step": null,
    "ms": 5100
@@ -245,7 +245,7 @@
    "proof": {
     "expression": "solve(x**2 - 5*x + 6, x)",
     "result": "[2, 3]",
-    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+    "python": "from sympy import *\nx = symbols('x', real=True)\nresult = solve(x**2 - 5*x + 6, x)\nprint(result)"
    },
    "first_wrong_step": null,
    "ms": 5100
@@ -365,7 +365,7 @@
    "proof": {
     "expression": "solve(x**2 - 5*x + 6, x)",
     "result": "[2, 3]",
-    "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"
+    "python": "from sympy import *\nx = symbols('x', real=True)\nresult = solve(x**2 - 5*x + 6, x)\nprint(result)"
    },
    "first_wrong_step": null,
    "ms": 5100

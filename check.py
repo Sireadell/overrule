@@ -39,7 +39,9 @@ def main():
     ran, failed = 0, False
     with ThreadPoolExecutor(len(groups)) as pool:
         for code, out in pool.map(run_group, groups):
-            last = out.strip().splitlines()[-1] if out.strip() else "no output"
+            # A browser closing early can print a server warning after pytest's summary, so look for the summary itself.
+            done = [line for line in out.splitlines() if re.search(r"\d+ (?:passed|failed|skipped|error).* in [\d.]+s", line)]
+            last = done[-1] if done else "no output"
             print(out if code else last)
             failed |= code != 0
             ran += sum(int(n) for n in re.findall(r"(\d+) (?:passed|failed|skipped|error)", last))

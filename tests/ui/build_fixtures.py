@@ -25,7 +25,7 @@ def result(verdict, ours, agrees, book, student, **kw):
         ],
         "comparisons": {"book": book, "student": student},
         "proof": {"expression": "solve(x**2 - 5*x + 6, x)", "result": "[2, 3]",
-                  "python": "from sympy import symbols, solve\nx = symbols('x')\nprint(solve(x**2 - 5*x + 6, x))  # [2, 3]"},
+                  "python": "from sympy import *\nx = symbols('x', real=True)\nresult = solve(x**2 - 5*x + 6, x)\nprint(result)"},
         "first_wrong_step": None, "ms": 5100}
     r.update(kw)
     return r

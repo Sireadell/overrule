@@ -184,7 +184,7 @@ p + .empty, p + div > .empty { margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) { .stage.now .stage-mark { animation: none; border-top-color: var(--pen); } }
 
 .sheet { padding: 26px 0 72px; }
-.saved { border: 1.5px dashed var(--soft); padding: 9px 14px; font-size: 16px; margin-bottom: 22px; }
+.saved { border: 1.5px dashed var(--soft); padding: 9px 14px; font-size: 16px; overflow-x: auto; overflow-y: hidden; margin-bottom: 22px; }
 .q-label { font: 650 16px/1.4 var(--sans); color: var(--soft); letter-spacing: 0; }
 .q-text { font: 400 clamp(1.2rem, 1.1rem + .5vw, 1.45rem)/1.5 var(--serif); margin-top: 4px; max-width: 60ch; overflow-x: auto; overflow-y: hidden; }
 .q-context { margin-top: 6px; max-width: 66ch; }
@@ -227,6 +227,8 @@ summary { cursor: pointer; color: var(--pen); font-weight: 600; padding: 9px 0; 
 .steps li { counter-increment: s; overflow-x: auto; overflow-y: hidden; }
 .steps li::before { content: counter(s) ". "; color: var(--soft); }
 .slip-line .katex, .err-line .katex { white-space: nowrap; }
+.part > .steps { margin-top: 14px; }
+.preview .steps { margin: 2px 0 0; }
 .proof { margin-top: 14px; }
 .proof-line { overflow-x: auto; padding: 4px 0; }
 code { font: 400 15px/1.55 var(--mono); }
@@ -236,6 +238,12 @@ pre { margin: 12px 0 0; background: #142036; color: #eef2fa; padding: 16px 18px;
 .proof-actions { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin: 14px 0 8px; }
 .proof-actions > a { padding: 10px 0; }
 .note { border-top: 2px solid var(--ink); padding-top: 28px; }
+.send-to { border: 0; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.send-to legend { font-weight: 650; padding: 0; margin-bottom: 4px; }
+.send-to label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.send-to input { width: 22px; height: 22px; margin: 0; accent-color: var(--pen); }
+.share { border-top: 2px solid var(--ink); padding-top: 28px; }
+.share-row { margin-top: 18px; }
 .two { display: grid; gap: 0 20px; }
 .note textarea { font-size: 16px; min-height: 260px; }
 .tickline { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0; padding: 6px 0; cursor: pointer; }
@@ -246,6 +254,11 @@ pre { margin: 12px 0 0; background: #142036; color: #eef2fa; padding: 16px 18px;
 /* findings, set like an errata slip */
 .errata-head, .acc-head { background: var(--pad); border-bottom: 2px solid var(--ink); padding: clamp(36px, 6vw, 72px) 0 clamp(28px, 4vw, 48px); }
 .errata-head .lead, .acc-head .lead { max-width: 58ch; }
+.claim h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.6rem); max-width: 20ch; }
+.again { margin-top: 22px; max-width: 640px; }
+.again .small { margin-top: 10px; }
+.again .alert { margin: 0 0 18px; }
+.again .stages { margin: 0 0 16px; }
 .tally { margin-top: 20px; font-size: 1.15rem; }
 .tally b { font: 600 1.7rem/1 var(--serif); }
 .errata-body { padding: 44px 0 80px; }
@@ -319,4 +332,4 @@ td { font-weight: 700; font-size: 1.15rem; }
   .photos img { max-height: 74vh; }
   .erratum { grid-template-columns: 16rem minmax(0, 1fr); gap: 40px; }
 }
-@media print { .top, .foot, .end, .note, .next, .proof-actions { display: none; } .verdict { color: #000; background: none; } }
+@media print { .top, .foot, .end, .note, .share, .again, .next, .proof-actions { display: none; } .verdict { color: #000; background: none; } }

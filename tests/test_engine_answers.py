@@ -64,3 +64,14 @@ def test_solver_against_solver():
 def test_unreadable_text_is_unknown():
     for t in ("", "see figure", "?!", "$\\frac{1}{$", "x" * 5000):
         assert compare(t, P("4")) == U
+
+
+@pytest.mark.parametrize("text, parts, want", [
+    ("5000", P("5@thousand dollars"), U), ("7", P("5"), D),  # a scale word is never read as a different amount
+    ("25 students", P("25@students"), E), ("24 students", P("25@students"), D), ("25 students", P("25"), U), ("2 weeks", P("14@days"), E),
+    ("$\\{x \\mid x > 2\\}$", P("Interval(2, oo, True, True)"), E), ("$\\{x \\mid x > 3\\}$", P("Interval(2, oo, True, True)"), D),
+    ("{x: x < 2}", P("Interval(-oo, 2, True, True)"), U),
+    ("$x^2 + C$", P("x**2 + C"), E), ("$x^3$", P("x**2 + C"), D),
+])
+def test_version_4_reading(text, parts, want):
+    assert compare(text, parts) == want
