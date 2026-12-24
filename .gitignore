@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.vercel/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+work/
+CONTRACT.md
+BUILD_PLAN.md
+BUILD_LOG.md
+CEILING.md
+DEMO_NOTES.md
+*.draft.md
+.claude/
