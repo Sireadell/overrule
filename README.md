@@ -58,7 +58,7 @@ These tests don't use the internet or any AI key.
 ```
 git clone https://github.com/Sireadell/overrule
 cd overrule
-pip install -r requirements.txt pytest playwright pillow
+pip install -r requirements-dev.txt
 python -m playwright install chromium
 python check.py
 ```
@@ -70,8 +70,8 @@ Once everything is installed, the last command takes a minute or two and ends wi
 Copy the example settings file and add a Gemini key and a Groq key. Both have free plans.
 
 ```
+pip install -r requirements-dev.txt
 cp .env.example .env
-pip install uvicorn
 python -m uvicorn api.index:app
 ```
 
