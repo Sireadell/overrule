@@ -1,6 +1,6 @@
 # Adaptive Data script
 
-We ran two datasets through Adaption's Adaptive Data on December 24, 2026. No model has been trained on either, and the app doesn't use them.
+We ran two datasets through Adaption's Adaptive Data on December 24, 2026. One training round was run on the second (see the end of this page). The app doesn't use either set or the model.
 
 | | Rows | Quality before | Quality after | Files |
 |---|---|---|---|---|
@@ -47,8 +47,14 @@ We keep prompt rewording off, because a reworded maths question can end up with 
 
 The run was estimated at 15 credits. We compared the verdict in each rewritten row with ours: 1,361 were the same, one was flagged and turned out to be the same when read, and our check couldn't read the other 46.
 
-## Could AutoScientist train a small checker from this?
+## One AutoScientist training round
 
-Yes in principle. It trains on an Adaptive Data dataset and reports how often the new model beats the starting one. We are far short of the size it wants: the example in their docs aims for at least 20,000 subject rows, with general rows making up 40% of the final set. They also say many models need a minimum dataset size. We would need many thousands more rows, plus more credits.
+We trained Qwen 3.5 2B for one round on the 1,408 practice rows, on December 24, 2026, using our own answers as the text to learn. The run finished with a win rate of 0.36 on Adaption's own measure, short of its 0.7 target. We haven't tested the model on unseen questions, and the app doesn't use it.
 
-The 28 checked keys share questions with the accuracy test, so any training should use the 1,408 rows only.
+The rows are written and checked by code:
+
+```
+python -m sponsor.generate
+```
+
+[train_run.json](train_run.json) has the run ids and scores.

@@ -11,5 +11,15 @@
   "same": 1361,
   "not_readable_by_the_check": 46,
   "flagged_then_read_and_found_same": 1
+ },
+ "training": {
+  "run_id": "b6ede4c7-e15e-4d76-b1c6-911ca3d4fb8e",
+  "model": "Qwen/Qwen3.5-2B",
+  "max_iterations": 1.0,
+  "status": "succeeded",
+  "started": "2026-12-24 22:47:41.957000+00:00",
+  "win_rate": 0.3597,
+  "target_win_rate": 0.7,
+  "completed": "2026-12-24 23:07:15.602000+00:00"
  }
 }

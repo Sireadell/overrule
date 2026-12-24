@@ -154,7 +154,7 @@ I used Adaption's Adaptive Data twice on December 24, 2026. The score is from th
 | Answer keys we had checked | 28 | 4.0 | 7.7 |
 | Practice rows written by our code, half with a planted wrong key | 1,408 | 4.0 | 7.8 |
 
-All 28 verdicts in the first set stayed the same. In the second, 1,362 stayed the same and my check couldn't read the other 46. I haven't trained a model on either set, and the app doesn't use them. [sponsor/README.md](sponsor/README.md) has the files and details.
+All 28 verdicts in the first set stayed the same. In the second, 1,362 stayed the same and my check couldn't read the other 46. I also ran one round of their AutoScientist on the second set, to train a small model (Qwen 3.5 2B). The run finished with a win rate of 0.36 on Adaption's own measure, short of its 0.7 target. I haven't tested that model on unseen questions, and the app doesn't use it. [sponsor/README.md](sponsor/README.md) has the files and details.
 
 There's no package to install, because this is something you open on a phone. It's free and takes no payments.
 
