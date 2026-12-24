@@ -1,9 +1,10 @@
 """Runs the blind set. It never opens truth.json.
 
-    python -m evals.run ours --cap 10
-    python -m evals.run baseline --cap 10
+    python -m evals.run ours
+    python -m evals.run baseline
 
 Every answer is saved as it arrives in evals/data/<who>.jsonl. Run again to carry on.
+A question the free limits cut short is not saved, so it is asked again on the next run.
 """
 import argparse
 import json
@@ -55,11 +56,11 @@ def baseline(x, tries=3, wait=45):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("who", choices=["ours", "baseline"])
-    p.add_argument("--cap", type=int, default=10)
-    p.add_argument("--pause", type=float, default=15)
+    p.add_argument("--cap", type=int, default=40)
+    p.add_argument("--pause", type=float, default=45)
     a = p.parse_args()
     rows = json.loads((DATA / "set.json").read_text(encoding="utf-8"))
-    ask.go(rows, DATA / (a.who + ".jsonl"), ours if a.who == "ours" else baseline, a.cap, a.pause)
+    ask.go(rows, DATA / (a.who + ".jsonl"), ours if a.who == "ours" else baseline, a.cap, a.pause, stop_after=6)
     print("%d of %d saved" % (len(ask.load(DATA / (a.who + ".jsonl"))), len(rows)))
 
 

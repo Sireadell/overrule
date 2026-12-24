@@ -214,7 +214,7 @@
  },
  {
   "id": "orcca-solve",
-  "title": "Which side does x go to?",
+  "title": "Find the step that slips",
   "subject": "Linear equations",
   "question": "Solve for $x$ in $5-2x=5x-9$.",
   "context": "",
@@ -279,9 +279,10 @@
     "result": "2",
     "python": "from sympy import *\nx = symbols('x', real=True)\nresult = solve(Eq(5 - 2*x, 5*x - 9), x)\nprint(result)"
    },
-   "first_wrong_step": null,
+   "first_wrong_step": "-7x = 14",
    "ms": 153
-  }
+  },
+  "student_work": "5 - 2x = 5x - 9\n-2x - 5x = -9 - 5\n-7x = 14\nx = -2"
  },
  {
   "id": "orcca-slope",

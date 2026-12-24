@@ -55,7 +55,8 @@ def notes(d, wanted, ours):
     else:
         n.append("None of the keys we left alone has turned out to be a real mistake in the book. We only read the source again where a checker disagreed with the key.")
     if d["n"] + r["n"] < wanted:
-        n.append("We planned %d questions and have answers from both checkers for %d." % (wanted, d["n"] + r["n"]))
+        n.append("We planned %d questions and have answers from both checkers for %d. The others were cut short, mostly by the free AI limits. "
+                 "Questions our first two solvers disagree on need a third, so they are more likely to be among the missing." % (wanted, d["n"] + r["n"]))
     if len(marks) > 1:
         n.append("Our checker changed during the run (%s)." % ", ".join(marks))
     return n + plan.CHANGES + ["With this few questions, a gap of one or two answers means little."]

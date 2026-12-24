@@ -2,7 +2,7 @@ const TIMEOUT = 120000;
 
 const SAY = {
   bad_input: ["We couldn't use that", "Check that the question and the book's answer are both filled in, then try again."],
-  rate_limited: ["We've hit the free limit for now", "Overrule runs on free AI plans, and they only allow so many checks. Wait a few minutes and try again. The saved examples still open, because they don't need the AI."],
+  rate_limited: ["We've hit the free limit for now", "Overrule runs on free AI plans, and they only allow so many checks. Wait a minute and try again. If you still see this, today's checks are used up, so come back tomorrow. The saved examples still open, because they don't need the AI."],
   upstream: ["The solvers didn't answer", "Something failed on our side, so there is no verdict. Your question is still here to try again."],
   timeout: ["This one took too long", "We stopped waiting, so there is no verdict. A shorter question, or one part at a time, usually helps."],
   offline: ["You're offline", "Reconnect and try again. Your question is still here."],

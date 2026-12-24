@@ -28,7 +28,7 @@ function render(d) {
   if (!d || !count(d.n)) {
     box.replaceChildren(h("section", { class: "acc-body" }, h("div", { class: "wrap" }, h("div", { class: "empty" },
       h("h2", {}, "No results yet"),
-      h("p", {}, "The full test is still running, so there is no score to show yet. When it's done, this page will show the misses and the wrong accusations next to the catches."),
+      h("p", {}, "The full test isn't finished, so there is no score to show yet. When it's done, this page will show the misses and the wrong accusations next to the catches."),
       h("p", {}, h("a", { href: "index.html" }, "Try it on a question"))))));
     return;
   }

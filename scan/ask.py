@@ -22,6 +22,23 @@ def engine_mark():
     return "v%s-%s" % (solvers.VERSION, h.hexdigest()[:10])
 
 
+# reasons for "can't tell" that make the checker ask a third solver
+WANTS_THIRD = ("Our two solvers did not clearly", "Our solvers did not clearly", "At least one of our solvers was not sure",
+               "Our calculator did not back up", "Our solvers got a different answer from the book, but")
+
+
+def cut_short(r):
+    """Did a missing solver decide this result? Then it says more about our free limits than about the question."""
+    if r["verdict"] != "cant_tell":
+        return False
+    if r["reason"].startswith("Only one of our two solvers finished"):
+        return True
+    if not r["reason"].startswith(WANTS_THIRD):
+        return False
+    third = next((c for c in r["checks"] if c["name"] == "Solver C"), None)
+    return third is None or not (third["answer"] or third["steps"])
+
+
 def ask(question, book_answer, student_answer=None, context="", tries=3, wait=45, check=None, sleep=time.sleep):
     import engine
     check = check or engine.check
@@ -30,9 +47,9 @@ def ask(question, book_answer, student_answer=None, context="", tries=3, wait=45
             sleep(wait * n)
         try:
             r = check(question, book_answer, student_answer, context)
-        except (engine.Upstream, engine.TooSlow):
+        except (engine.Upstream, engine.TooSlow):  # a used-up free limit is a kind of Upstream
             continue
-        if r["reason"].startswith("Only one of our two solvers finished"):
+        if cut_short(r):
             continue
         return r
     raise Outage("no complete answer after %d tries" % tries)

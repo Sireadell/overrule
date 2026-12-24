@@ -8,6 +8,8 @@ run, and only if the verdict is the one it is meant to show.
 import argparse
 import json
 
+from engine import worker
+
 from . import ask
 from .books import BOOKS, ROOT, WORK, blob
 
@@ -35,7 +37,7 @@ ROWS = [
     ("orcca-percent", "30% of 24 dollars", "Percentages",
      "What is 30% of 24.00 dollars? Answer in dollars.", "8", "7.20",
      book("orcca", "src/section-percentages.ptx", 169, WORKED), "book_wrong"),
-    ("orcca-solve", "Which side does x go to?", "Linear equations", "Solve for $x$ in $5-2x=5x-9$.", "2", "-2", "orcca-0009", "student_wrong"),
+    ("orcca-solve", "Find the step that slips", "Linear equations", "Solve for $x$ in $5-2x=5x-9$.", "2", "-2", "orcca-0009", "student_wrong"),
     ("orcca-slope", "Both right", "Slope of a line", "A line passes through the points $(-18,14)$ and $(18,-16)$. Find this line's slope.",
      "-5/6", "-30/36", "orcca-0014", "all_agree"),
     ("apex-plate", "The book and the student both slip", "Fluid force",
@@ -47,6 +49,25 @@ ROWS = [
      "Find the area of the shaded region in the figure.", "12", "10",
      {"title": "an example we wrote", "url": "", "license": "with the figure left out on purpose"}, "cant_tell"),
 ]
+
+
+# Working we wrote for a student who loses a minus sign. The first wrong step is found by the checker, not typed here.
+WORKING = {"orcca-solve": "5 - 2x = 5x - 9\n-2x - 5x = -9 - 5\n-7x = 14\nx = -2"}
+SOLVED = {"orcca-solve": [{"name": "x", "calculation": "", "value": "2", "unit": "", "latex": ""}]}
+
+
+def with_working(x):
+    """Add the example's working and the first wrong step our own code finds in it. Uses no AI."""
+    work = WORKING.get(x["id"])
+    if not work:
+        return x
+    parts = SOLVED[x["id"]]
+    if parts[0]["value"] != x["result"]["proof"]["result"]:
+        raise SystemExit("the saved proof of %s has changed" % x["id"])
+    step = worker.ask({"op": "step", "text": work, "parts": parts, "question": x["question"]}, 20)
+    if not step:
+        raise SystemExit("no wrong step found in the working of %s" % x["id"])
+    return {**x, "student_work": work, "result": {**x["result"], "first_wrong_step": step}}
 
 
 def main():
@@ -75,7 +96,7 @@ def main():
         elif r["verdict"] != x["want"]:
             print("left out:", x["id"], "wanted", x["want"], "got", r["verdict"], "|", r["result"]["reason"])
         else:
-            done.append({**{k: v for k, v in x.items() if k != "want"}, "result": r["result"]})
+            done.append(with_working({**{k: v for k, v in x.items() if k != "want"}, "result": r["result"]}))
     OUT.write_text(json.dumps(done, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(len(done), "samples written")
 

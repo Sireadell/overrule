@@ -14,9 +14,13 @@ from .books import BOOKS, ROOT, WORK, blob
 OUT = ROOT / "public" / "data" / "findings.json"
 OLD = " This page is in the book's source and its 2nd edition, but not in the current 3rd edition."
 
-# The home page shows the first one, so it is a mistake in the current edition with no right answer printed beside it.
+# The home page shows the first one, so it is a wrong answer in the answer key of a current edition.
 # id, book, file, line, place, question, printed, correct, expression, python
 ROWS = [
+    ("apex-surface-area", "apex", "ptx/sec_surface_area.ptx", 1305, "Surface area, ex-surface-area-compute-2",
+     "Find the area of the plane $z=2x+2y+2$ over the triangle with corners $(0,0)$, $(1,0)$ and $(0,1)$.",
+     "$18$", r"$\frac{3}{2}$", "integral of sqrt(1 + 2^2 + 2^2) over the triangle",
+     "from sympy import symbols, integrate, sqrt\nx, y = symbols('x y')\nprint(integrate(sqrt(1 + 2**2 + 2**2), (y, 0, 1 - x), (x, 0, 1)))"),
     ("orcca-table-x2", "orcca", "src/section-graphing-equations.ptx", 899, "Graphing equations, table for y = x^2",
      "In the table of points for $y=x^2$, the row for $x=1$ works out $y=1$ and then prints the wrong point.",
      "$(0,1)$", "$(1,1)$", "(1, 1^2)", "x = 1\nprint((x, x**2))"),
@@ -51,10 +55,6 @@ ROWS = [
     ("orcca-table-co2", "orcca", "src/section-overview-of-graphing.ptx", 848, "Overview of graphing, carbon dioxide table",
      "One row of a table pairs $x=58$ with $312$ and then prints the point without its 8." + OLD,
      "$(5,312)$", "$(58,312)$", "(58, 312)", "row = {'x': 58, 'y': 312}\nprint((row['x'], row['y']))"),
-    ("apex-surface-area", "apex", "ptx/sec_surface_area.ptx", 1305, "Surface area, ex-surface-area-compute-2",
-     "Find the area of the plane $z=2x+2y+2$ over the triangle with corners $(0,0)$, $(1,0)$ and $(0,1)$.",
-     "$18$", r"$\frac{3}{2}$", "integral of sqrt(1 + 2^2 + 2^2) over the triangle",
-     "from sympy import symbols, integrate, sqrt\nx, y = symbols('x y')\nprint(integrate(sqrt(1 + 2**2 + 2**2), (y, 0, 1 - x), (x, 0, 1)))"),
     ("apex-double-polar", "apex", "ptx/sec_double_int_polar.ptx", 1196, "Double integrals in polar coordinates, ex-double-int-polar-setup-8",
      r"Integrate $\frac{x-y}{x+y}$ over the part of the unit disc with $0\le\theta\le\frac{\pi}{4}$.",
      r"$\ln 2$", r"$\frac{1}{4}\ln 2$", "integral of (cos t - sin t)/(cos t + sin t) * r, r from 0 to 1, t from 0 to pi/4",

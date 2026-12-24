@@ -23,6 +23,22 @@
  ],
  "findings": [
   {
+   "id": "apex-surface-area",
+   "book": "APEX Calculus",
+   "location": "Surface area, ex-surface-area-compute-2",
+   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_surface_area.ptx#L1305",
+   "question": "Find the area of the plane $z=2x+2y+2$ over the triangle with corners $(0,0)$, $(1,0)$ and $(0,1)$.",
+   "printed": "$18$",
+   "correct": "$\\frac{3}{2}$",
+   "proof": {
+    "expression": "integral of sqrt(1 + 2^2 + 2^2) over the triangle",
+    "result": "3/2",
+    "python": "from sympy import symbols, integrate, sqrt\nx, y = symbols('x y')\nprint(integrate(sqrt(1 + 2**2 + 2**2), (y, 0, 1 - x), (x, 0, 1)))"
+   },
+   "status": "found",
+   "report_url": null
+  },
+  {
    "id": "orcca-table-x2",
    "book": "ORCCA: Open Resources for Community College Algebra",
    "location": "Graphing equations, table for y = x^2",
@@ -178,22 +194,6 @@
     "expression": "(58, 312)",
     "result": "(58, 312)",
     "python": "row = {'x': 58, 'y': 312}\nprint((row['x'], row['y']))"
-   },
-   "status": "found",
-   "report_url": null
-  },
-  {
-   "id": "apex-surface-area",
-   "book": "APEX Calculus",
-   "location": "Surface area, ex-surface-area-compute-2",
-   "url": "https://github.com/APEXCalculus/APEXCalculusPTX/blob/34a586965b0f50e36942d78fd688881a171eef90/ptx/sec_surface_area.ptx#L1305",
-   "question": "Find the area of the plane $z=2x+2y+2$ over the triangle with corners $(0,0)$, $(1,0)$ and $(0,1)$.",
-   "printed": "$18$",
-   "correct": "$\\frac{3}{2}$",
-   "proof": {
-    "expression": "integral of sqrt(1 + 2^2 + 2^2) over the triangle",
-    "result": "3/2",
-    "python": "from sympy import symbols, integrate, sqrt\nx, y = symbols('x y')\nprint(integrate(sqrt(1 + 2**2 + 2**2), (y, 0, 1 - x), (x, 0, 1)))"
    },
    "status": "found",
    "report_url": null

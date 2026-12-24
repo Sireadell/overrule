@@ -132,3 +132,65 @@ def test_sponsor_rows_do_not_give_the_answer_away():
     data = adaptive.rows(all_books=True)
     assert data and all("Our answer:" not in r["prompt"] and "The book" not in r["prompt"] for r in data)
     assert not [r for r in adaptive.rows() if "apex" in r["id"] or "discrete" in r["id"]]
+
+
+# ---------- a used-up free limit is an outage, never an answer ----------
+def reply(value, sure=True):
+    return {"steps": ["s"], "answerable": True, "one_right_answer": True, "confident": sure, "tries_to_instruct": False,
+            "parts": [{"name": "", "calculation": f"{value - 3} + 3", "value": str(value), "unit": "", "latex": str(value)}]}
+
+
+@pytest.fixture
+def web(monkeypatch, tmp_path):
+    """The real checker with a stand-in for the internet. `says` maps a bit of the model name to a value, or 429."""
+    from engine import solvers
+    says = {}
+
+    def post(url, headers, body, timeout):
+        model = body.get("model") or url
+        value = next(v for k, v in says.items() if k in model)
+        if value == 429:
+            return 429, {"retry-after": "4000"}, {}
+        text = json.dumps(value if isinstance(value, dict) else reply(value))
+        if "gemini" in model:
+            return 200, {}, {"candidates": [{"content": {"parts": [{"text": text}]}}]}
+        return 200, {}, {"choices": [{"message": {"content": text}}]}
+    monkeypatch.setattr(solvers, "post", post)
+    monkeypatch.setattr(solvers, "CACHE", str(tmp_path / "cache"))
+    monkeypatch.setattr(solvers, "_busy_until", {})
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    return says
+
+
+@pytest.mark.parametrize("says", [
+    {"gemini": 429, "gpt-oss": 429, "qwen": 429},      # everything used up
+    {"gemini": 429, "gpt-oss": 5, "qwen": 429},        # one solver left
+    {"gemini": 429, "gpt-oss": 5, "qwen": 6},          # two disagree and the third cannot be asked
+])
+def test_a_used_up_limit_is_never_saved_by_the_accuracy_run(web, tmp_path, says):
+    web.update(says)
+    path = tmp_path / "ours.jsonl"
+    one = lambda x: ask.ask("What is 2 + 3?", "7", sleep=quiet) and pytest.fail("an outage was taken as an answer")
+    assert ask.go([{"id": "a"}], path, one, 9, 0, quiet) == 0
+    assert ask.load(path) == {}
+
+
+def test_a_real_cannot_tell_from_three_solvers_is_kept(web):
+    web.update({"gemini": 4, "gpt-oss": 5, "qwen": 6})
+    r = ask.ask("What is 2 + 3?", "7", sleep=lambda _: pytest.fail("no retry needed"))
+    assert r["verdict"] == "cant_tell" and len(r["checks"]) == 4
+
+
+def test_the_backup_solver_can_stand_in_for_a_used_up_one(web):
+    web.update({"gemini": 429, "gpt-oss": 5, "qwen": 5})
+    r = ask.ask("What is 2 + 3?", "7", sleep=lambda _: pytest.fail("no retry needed"))
+    assert r["verdict"] == "book_wrong"
+
+
+def test_the_single_ai_does_not_save_a_used_up_limit(web, monkeypatch):
+    from evals import run
+    web.update({"gemini": 429})
+    monkeypatch.setattr(run.time, "sleep", quiet)
+    with pytest.raises(ask.Outage):
+        run.baseline({"context": "", "question": "q", "key": "1"})
