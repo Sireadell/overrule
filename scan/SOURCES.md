@@ -60,7 +60,7 @@ ORCCA loses the most. 4,216 of its entries have no question text in the source, 
 
 ## Known mistakes
 
-We read the issue lists of all three books on GitHub and found none of the 17 there. We left out mistakes that were already listed, such as [ORCCA issue 547](https://github.com/PCCMathSAC/orcca/issues/547) and [Discrete Mathematics issue 188](https://github.com/oscarlevin/discrete-book/issues/188). We have not written to any author yet.
+We read the issue lists of all three books on GitHub and found none of the 17 there. We left out mistakes that were already listed, such as [ORCCA issue 547](https://github.com/PCCMathSAC/orcca/issues/547) and [Discrete Mathematics issue 188](https://github.com/oscarlevin/discrete-book/issues/188). The [APEX errata page](http://www.apexcalculus.com/errata), read on 24 December 2026, lists none of ours either. We have not written to any author yet.
 
 Seven of the ORCCA mistakes are in the book's source and an older edition but not in the current 3rd edition. Each one says so.
 

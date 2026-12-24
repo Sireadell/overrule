@@ -117,7 +117,17 @@ Exact versions are in [scan/SOURCES.md](scan/SOURCES.md). These are good books, 
 
 ## Built for SLAY HACKS
 
+| Judging point | What to open |
+|---|---|
+| Innovation and originality | [A real mistake in a real textbook](https://overrule-app.vercel.app/findings.html), with the calculation that proves it |
+| Technical implementation | [engine/](engine), where two AI models solve the question without seeing the book's answer or each other's, and [tests/](tests) |
+| Real world impact | [The 17 mistakes](https://overrule-app.vercel.app/findings.html) found in two free textbooks |
+| AI integration and responsible use | [How the AI is used, and how it's checked](#how-the-ai-is-used-and-how-its-checked) and [What this is not](#what-this-is-not) |
+| Design, UX and presentation | [The live site](https://overrule-app.vercel.app). The saved examples open without a login or an AI call |
+
 The checked answer keys can be exported as a dataset for Adaption's Adaptive Data. The export works, but it hasn't been run on their service yet. [sponsor/README.md](sponsor/README.md) has the details.
+
+There's no package to install, because this is something you open on a phone. It's free and takes no payments.
 
 The code is MIT licensed. The book excerpts keep their own licences.
 
