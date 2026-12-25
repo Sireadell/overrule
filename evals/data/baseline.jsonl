@@ -1,0 +1,40 @@
+{"id": "orcca-0006", "said": "wrong", "verdict": "wrong", "my_answer": "8/7", "ms": 6673}
+{"id": "apex-0417", "said": "right", "verdict": "right", "my_answer": "$(y-2)^2-\\frac{x^2}{10}=1$", "ms": 5193}
+{"id": "orcca-0040", "said": "right", "verdict": "right", "my_answer": "(m+4)(m-10)", "ms": 3554}
+{"id": "orcca-0057", "said": "right", "verdict": "right", "my_answer": "3.34t^2 - 26.2t + 6980", "ms": 6591}
+{"id": "orcca-0019", "said": "right", "verdict": "right", "my_answer": "84/100", "ms": 3338}
+{"id": "apex-0582", "said": "wrong", "verdict": "wrong", "my_answer": "$\\vec r(t) = \\langle -\\cos(t) + 1, t - \\sin(t), e^t - t - 1 \\rangle$", "ms": 6382}
+{"id": "discrete-0000", "said": "right", "verdict": "right", "my_answer": "True", "ms": 4837}
+{"id": "apex-0124", "said": "wrong", "verdict": "wrong", "my_answer": "1", "ms": 4468}
+{"id": "apex-0241", "said": "wrong", "verdict": "wrong", "my_answer": "45 ft-lb", "ms": 9806}
+{"id": "orcca-0008", "said": "wrong", "verdict": "wrong", "my_answer": "8 months", "ms": 6803}
+{"id": "apex-0040", "said": "right", "verdict": "right", "my_answer": "1/2*e^(x^2) + C", "ms": 16998}
+{"id": "orcca-0031", "said": "wrong", "verdict": "wrong", "my_answer": "-sqrt(3) - 2", "ms": 4627}
+{"id": "apex-0240", "said": "wrong", "verdict": "wrong", "my_answer": "$f\\cdot d/2$ J", "ms": 4583}
+{"id": "discrete-0017", "said": "wrong", "verdict": "wrong", "my_answer": "a_0 = 1, and a_n = 3 * 4^{n-1} + 1 for n >= 1", "ms": 9026}
+{"id": "orcca-0039", "said": "right", "verdict": "right", "my_answer": "(2t^2+3)(3t^4+1)", "ms": 3832}
+{"id": "orcca-0051", "said": "wrong", "verdict": "wrong", "my_answer": "[0, 1.1]", "ms": 3391}
+{"id": "orcca-0029", "said": "right", "verdict": "right", "my_answer": "x^14 - 81", "ms": 2848}
+{"id": "apex-0423", "said": "right", "verdict": "right", "my_answer": "y = x^3 - 3 (x > 0)", "ms": 4412}
+{"id": "orcca-0037", "said": "right", "verdict": "right", "my_answer": "(x+4)(x^2+2)", "ms": 4329}
+{"id": "apex-0084", "said": "right", "verdict": "right", "my_answer": "1/2*sinh(x)^2 + C", "ms": 6338}
+{"id": "orcca-0048", "said": "wrong", "verdict": "wrong", "my_answer": "{1, 2, 5, 10, 20, 50, 100}", "ms": 3129}
+{"id": "orcca-0028", "said": "wrong", "verdict": "wrong", "my_answer": "16x^2 - 4", "ms": 3541}
+{"id": "orcca-0022", "said": "right", "verdict": "right", "my_answer": "-1/2", "ms": 4182}
+{"id": "orcca-0023", "said": "right", "verdict": "right", "my_answer": "{2, 4, 6, 8}", "ms": 4204}
+{"id": "orcca-0050", "said": "wrong", "verdict": "wrong", "my_answer": "(-1, 5)", "ms": 3159}
+{"id": "apex-0664", "said": "right", "verdict": "right", "my_answer": "<-2, 2> (or unit vector <-1/sqrt(2), 1/sqrt(2)>)", "ms": 4923}
+{"id": "orcca-0015", "said": "wrong", "verdict": "wrong", "my_answer": "y = -40x + 30", "ms": 4710}
+{"id": "apex-0491", "said": "wrong", "verdict": "wrong", "my_answer": "-22", "ms": 3592}
+{"id": "apex-0099", "said": "wrong", "verdict": "wrong", "my_answer": "0", "ms": 6706}
+{"id": "discrete-0015", "said": "wrong", "verdict": "wrong", "my_answer": "\\dfrac{x}{(1-x)(1-x-x^2)}", "ms": 44469}
+{"id": "orcca-0025", "said": "right", "verdict": "right", "my_answer": "10^38", "ms": 48884}
+{"id": "apex-0552", "said": "right", "verdict": "right", "my_answer": "3", "ms": 4832}
+{"id": "orcca-0058", "said": "wrong", "verdict": "wrong", "my_answer": "x+5+sqrt(x+13)", "ms": 72152}
+{"id": "orcca-0024", "said": "right", "verdict": "right", "my_answer": "{16, 25, 36, 49, 64, 81}", "ms": 5288}
+{"id": "apex-0200", "said": "wrong", "verdict": "wrong", "my_answer": "$8\\pi/3$", "ms": 5502}
+{"id": "apex-0512", "said": "right", "verdict": "right", "my_answer": "<0, 0, 0>", "ms": 10484}
+{"id": "discrete-0008", "said": "right", "verdict": "right", "my_answer": "C(18,4) - C(5,1)*C(11,4) + C(5,2)*C(4,4) = 1420", "ms": 113032}
+{"id": "orcca-0005", "said": "wrong", "verdict": "wrong", "my_answer": "-55/3", "ms": 4392}
+{"id": "apex-0100", "said": "right", "verdict": "right", "my_answer": "0", "ms": 3745}
+{"id": "apex-0171", "said": "wrong", "verdict": "wrong", "my_answer": "$\\pi/3$", "ms": 39609}

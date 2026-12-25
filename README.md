@@ -112,9 +112,18 @@ To read a photo, send it to `/api/read` as a form field called `photo` (JPG, PNG
 
 ## How accurate it is
 
-The full test has 40 textbook questions, half of them with the answer key changed on purpose. It isn't finished, so the [accuracy page](https://overrule-app.vercel.app/accuracy.html) has no score on it yet.
+The test has 40 textbook questions, half of them with the answer key changed on purpose. On December 25, 27 of them had answers from both Overrule and a single strong AI asked once, so only those 27 are counted.
 
-The checker is now on version 4. An earlier version caught 8 of 20 planted mistakes in a smaller trial. It blamed the book for 0 of the 19 keys that were correct. Most of the mistakes it missed came back as "can't tell", and one was passed as correct. Version 4 looks for the first wrong step, but I have no evidence that it catches more wrong keys: on 18 saved cases it caught 8, the same as before. I'd still take a missed mistake over accusing a book that's right.
+| | Overrule | One strong AI, asked once |
+|---|---|---|
+| Wrong keys caught, out of 13 | 8 | 13 |
+| Wrong keys passed as correct | 0 | 0 |
+| Correct keys blamed, out of 14 | 0 | 0 |
+| Couldn't tell | 8 | 0 |
+
+The single AI did better on this test. It caught every changed key and blamed no correct one. Overrule said "can't tell" 8 times, because it won't blame a book without a calculation that proves it. What it gives you that a single answer doesn't is that calculation, which you can run yourself.
+
+The other 13 questions were cut short, mostly by free AI limits. Questions the two solvers disagree on need a third, so they're more likely to be among the missing. With this few questions, a gap of one or two answers means little. The [accuracy page](https://overrule-app.vercel.app/accuracy.html) has the notes.
 
 ## What this is not
 
