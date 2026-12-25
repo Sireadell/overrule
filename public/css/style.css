@@ -105,6 +105,12 @@ textarea { resize: vertical; field-sizing: content; min-height: 50px; }
   .only-mouse { display: none; }
   .only-touch + .btn { background: var(--paper); color: var(--pen); }
 }
+.puzzle { border-bottom: 1px solid var(--rule); padding: clamp(30px, 4vw, 48px) 0; }
+.puzzle-grid { display: grid; gap: 14px 64px; }
+.puzzle-ask { font-size: 1.15rem; margin-top: 8px; }
+.puzzle details p { margin-top: 6px; max-width: 56ch; }
+.puzzle summary { font-weight: 650; min-height: 44px; }
+.puzzle .puzzle-answer { font: 600 1.35rem/1.3 var(--serif); }
 .samples { padding: clamp(44px, 6vw, 72px) 0; }
 .sample-list { display: grid; gap: 0 32px; margin-top: 22px; border-top: 2px solid var(--ink); }
 .sample { display: grid; gap: 6px; width: 100%; height: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 18px 4px; color: inherit; font: inherit; cursor: pointer; align-content: start; }
@@ -324,6 +330,7 @@ td { font-weight: 700; font-size: 1.15rem; }
   .sample-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .how .wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; }
   .rules { margin-top: 6px; }
+  .puzzle-grid { grid-template-columns: 1fr 1fr; align-items: start; }
   .teaser-grid { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
   .work { grid-template-columns: 1fr 1fr; }
   .with-photo { display: grid; grid-template-columns: .9fr 1.1fr; gap: 0 48px; align-items: start; }

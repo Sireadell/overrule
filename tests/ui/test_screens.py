@@ -635,6 +635,26 @@ def test_working_is_sent_shown_and_shared(open_page, width):
     assert sent[1]["student_work"] == work and sent[1]["student_answer"] == "x = 32/3"
 
 
+@pytest.mark.parametrize("width", WIDTHS)
+def test_home_puzzle_matches_the_published_mistake(open_page, width):
+    real = json.loads((ROOT / "public" / "data" / "findings.json").read_text(encoding="utf-8"))
+    entry = next(f for f in real["findings"] if f["id"] == "orcca-percent-24")
+    assert entry["printed"] == "$x=8$" and entry["correct"] == "$x=7.2$" and "answer box in the book accepts 7.20" in entry["question"]
+    page = open_page(width=width, data={"findings": real})
+    # the check form still comes first
+    assert page.locator("#type-it").bounding_box()["y"] < page.locator(".puzzle").bounding_box()["y"]
+    if width == 390:
+        assert page.locator("#upload-label").bounding_box()["y"] < 844
+    expect(page.locator(".puzzle-answer")).to_be_hidden()
+    page.get_by_text("Show me who's wrong").click()
+    expect(page.locator(".puzzle details")).to_contain_text("The book's own answer box accepts 7.20")
+    no_sideways(page)
+    assert page.evaluate(CONTRAST) == []
+    shot(page, f"puzzle-{width}")
+    page.get_by_role("link", name="See this mistake and its line in the book").click()
+    expect(page.locator("#orcca-percent-24")).to_be_in_viewport()
+
+
 REAL = json.loads((ROOT / "public" / "data" / "samples.json").read_text(encoding="utf-8"))
 
 
