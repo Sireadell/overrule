@@ -8,6 +8,8 @@ I built it because a wrong answer key looks exactly like a wrong student.
 
 Try it: https://overrule-app.vercel.app (no account needed)
 
+Watch the demo: https://youtu.be/MAki0ICShdU
+
 You've probably redone a question three times because the book said something else. Usually the book is right. Sometimes it isn't, and nothing on the page tells you which.
 
 Type the question or take a photo of it, add your answer and the book's answer, and Overrule works the question out again. It only blames the book when a calculation proves the book wrong. When it can't prove that, it says so.
@@ -112,18 +114,18 @@ To read a photo, send it to `/api/read` as a form field called `photo` (JPG, PNG
 
 ## How accurate it is
 
-The test has 40 textbook questions, half of them with the answer key changed on purpose. On December 25, 27 of them had answers from both Overrule and a single strong AI asked once, so only those 27 are counted.
+The test has 40 textbook questions, half of them with the answer key changed on purpose. On December 25, both Overrule and a single strong AI, asked once, answered all 40.
 
 | | Overrule | One strong AI, asked once |
 |---|---|---|
-| Wrong keys caught, out of 13 | 8 | 13 |
+| Wrong keys caught, out of 20 | 13 | 20 |
 | Wrong keys passed as correct | 0 | 0 |
-| Correct keys blamed, out of 14 | 0 | 0 |
-| Couldn't tell | 8 | 0 |
+| Correct keys blamed, out of 20 | 0 | 0 |
+| Couldn't tell, out of all 40 | 13 | 0 |
 
-The single AI did better on this test. It caught every changed key and blamed no correct one. Overrule said "can't tell" 8 times, because it won't blame a book without a calculation that proves it. What it gives you that a single answer doesn't is that calculation, which you can run yourself.
+The single AI did better on this test. It caught every changed key and blamed no correct one. Overrule said "can't tell" 13 times, because it won't blame a book without a calculation that proves it. What it gives you that a single answer doesn't is that calculation, which you can run yourself.
 
-The other 13 questions were cut short, mostly by free AI limits. Questions the two solvers disagree on need a third, so they're more likely to be among the missing. With this few questions, a gap of one or two answers means little. The [accuracy page](https://overrule-app.vercel.app/accuracy.html) has the notes.
+With this few questions, a gap of one or two answers means little. The [accuracy page](https://overrule-app.vercel.app/accuracy.html) has the notes.
 
 ## What this is not
 
