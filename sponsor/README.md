@@ -1,6 +1,6 @@
 # Adaptive Data script
 
-We ran two datasets through Adaption's Adaptive Data on December 24, 2026. One training round was run on the second (see the end of this page). The app doesn't use either set or the model.
+We ran two datasets through Adaption's Adaptive Data on December 24, 2026. Two training runs were done on the second (see the end of this page). The app doesn't use either set or either model.
 
 | | Rows | Quality before | Quality after | Files |
 |---|---|---|---|---|
@@ -47,9 +47,16 @@ We keep prompt rewording off, because a reworded maths question can end up with 
 
 The run was estimated at 15 credits. We compared the verdict in each rewritten row with ours: 1,361 were the same, one was flagged and turned out to be the same when read, and our check couldn't read the other 46.
 
-## One AutoScientist training round
+## Two AutoScientist training runs
 
-We trained Qwen 3.5 2B for one round on the 1,408 practice rows, on December 24, 2026, using our own answers as the text to learn. The run finished with a win rate of 0.36 on Adaption's own measure, short of its 0.7 target. We haven't tested the model on unseen questions, and the app doesn't use it.
+Both used the 1,408 practice rows. The score is Adaption's own win rate, which compares the trained model with the same model untrained.
+
+| Run | Model | Rounds | Trained on | Win rate | Their target |
+|---|---|---|---|---|---|
+| First, December 24 | Qwen 3.5 2B | 1 | our one-line answers | 0.36 | 0.7 |
+| Second, December 25 | Qwen 3.5 4B | 2 | the answers Adaption generated | 0.70 | 0.7 |
+
+We changed the model, the rounds and the text together, so we can't say which one made the difference. We haven't tested either model on the 40 test questions, and the app doesn't use them.
 
 The rows are written and checked by code:
 
